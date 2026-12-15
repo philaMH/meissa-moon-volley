@@ -92,15 +92,36 @@ h2{font-size:24px;margin:0 0 8px}.sub{font-size:15px;margin:0 0 4px}
 .char i{width:var(--ci);height:var(--ci);margin:0 auto;border-radius:8px}
 #chars-menu{margin:0}
 /* 조작 버튼 */
-.touch{display:flex;align-items:flex-end;gap:8px;touch-action:none;position:relative;z-index:2}
-.touch button{display:flex;flex-direction:column;gap:2px;width:var(--tb);height:var(--th,var(--tb));margin:0;padding:0;border:2px solid #5a67a0;border-radius:18px;background:linear-gradient(#2d3b69b8,#1a2344b8);box-shadow:0 4px #0d1330a0,inset 0 2px #ffffff24;color:#fff;font-size:15px;touch-action:none}
-.touch button svg{width:var(--ti);height:var(--ti);stroke-width:3}
-.touch button small{font:800 11px/1 'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:#b9c4ee;letter-spacing:-.02em}
-.touch button.on{background:linear-gradient(#5f80e8e6,#3652b8e6);border-color:#b4c6ff;box-shadow:0 0 0 #0d1330,0 0 0 5px #8fb0ff45;transform:translateY(4px) scale(.97)}
-.touch button.on small{color:#fff}
-.touch [data-key=KeyS]{width:max(44px,calc(var(--tb)*.82))}
-.touch [data-key=KeyF]{width:calc(var(--tb)*1.55);color:#ffda4a;font-size:calc(var(--tb)*.3)}
-.touch [data-key=KeyF].on{color:#fff}
+/* 조작: 왼쪽 플로팅 조이스틱 + 오른쪽 점프 · 스매시 오브(누른 채 밀면 방향 조준). 눌림 표시는 tSync가 data-key 요소에 .on을 켜서 처리 */
+.touch{display:block;position:absolute;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;--od:clamp(68px,18.5cqh,88px);--hd:calc(var(--od)*1.72);--jd:calc(var(--od)*.84);--rd:calc(var(--od)*1.28);--jx:1.4;--m:max(24px,var(--sar));--b:max(20px,var(--sab));font-family:'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+.touch button{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:0;border:0;pointer-events:none;touch-action:none;color:#fff;transition:opacity .16s,transform .08s,box-shadow .08s,background .08s,border-color .08s}
+.touch .jump{width:var(--jd);height:var(--jd);right:calc(var(--m) + var(--hd)/2 + var(--od)*var(--jx) - var(--jd)/2);bottom:calc(var(--b) + var(--hd)/2 - var(--od)*.3 - var(--jd)/2);border-radius:50%;border:2px solid #7defffc4;background:radial-gradient(circle at 50% 34%,#335a9e70,#10224d52);box-shadow:0 0 0 1px #070d2670,0 0 14px #52e0ff38,inset 0 1px #ffffff30;color:#d9fbff}
+.touch .jump svg{width:42%;height:42%;stroke-width:3.2}
+.touch .jump small{font-size:max(11px,calc(var(--od)*.155));font-weight:800;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 3px #000c}
+.touch .jump.on{background:radial-gradient(circle at 50% 34%,#78dcffe0,#2f7fe6d6);border-color:#effdff;box-shadow:0 0 0 5px #7defff40,0 0 22px #52e0ffa8;transform:scale(.94);color:#fff}
+.orbw{position:absolute;right:var(--m);bottom:var(--b);width:var(--hd);height:var(--hd);pointer-events:none;transition:opacity .16s}
+.orbw .halo{position:absolute;inset:0;border-radius:50%;border:1.5px solid #ffd85a66;background:radial-gradient(circle,#0000 56%,#ffd85a17 58%,#ffd85a0a 100%)}
+.touch .orb{left:50%;top:50%;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);border-radius:50%;border:2px solid #fff3b0;background:radial-gradient(circle at 36% 28%,#ffeea2f0,#f8be2eeb 54%,#c9840fe0);box-shadow:0 0 0 1px #3a24008c,0 0 18px #ffc83c66,inset 0 2px #fff9;color:#3d2400;font-size:calc(var(--od)*.25);font-weight:900;letter-spacing:-.03em;text-shadow:0 1px #fff8}
+.touch .orb.on{transform:scale(.94);background:radial-gradient(circle at 36% 28%,#fff8cc,#ffd54a 56%,#e39b12);box-shadow:0 0 0 1px #3a2400,0 0 0 6px #ffd85a55,0 0 26px #ffc83cb8,inset 0 2px #fffa}
+.aim{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;font-weight:800;text-shadow:0 1px 2px #000d,0 0 6px #000b;pointer-events:none;transform:translate(-50%,-50%);transition:color .1s,transform .1s,text-shadow .1s}
+.aim i{font-style:normal;font-size:max(11px,calc(var(--od)*.19));font-weight:900}
+.aim b{font-size:max(10px,calc(var(--od)*.148));letter-spacing:-.04em;white-space:nowrap}
+.aim[data-k=f]{color:#ffe27a}.aim[data-k=b]{color:#9fe9ff}.aim[data-k=d]{color:#ffa08f}
+.aim-l{left:calc(var(--od)*.18);top:50%}.aim-r{left:calc(var(--hd) - var(--od)*.18);top:50%}.aim-d{left:50%;top:calc(var(--hd) - var(--od)*.18)}
+.orbw[data-aim=f] .aim[data-k=f],.orbw[data-aim=b] .aim[data-k=b],.orbw[data-aim=d] .aim[data-k=d]{color:#fff;transform:translate(-50%,-50%) scale(1.22);text-shadow:0 0 9px currentColor,0 0 3px #ffd85a,0 1px 2px #000}
+.orbw[data-aim=f] .aim[data-k=f]{text-shadow:0 0 10px #ffd24a,0 1px 2px #000}.orbw[data-aim=b] .aim[data-k=b]{text-shadow:0 0 10px #62dcff,0 1px 2px #000}.orbw[data-aim=d] .aim[data-k=d]{text-shadow:0 0 10px #ff8a78,0 1px 2px #000}
+.jring{position:absolute;left:var(--rl);bottom:var(--rb);width:var(--rd);height:var(--rd);border-radius:50%;border:2px solid #6be8ffa0;background:radial-gradient(circle,#0b1b3d38 0,#0b1b3d2e 52%,#5ce6ff24 100%);box-shadow:0 0 14px #52e0ff30,inset 0 0 0 1px #ffffff10;opacity:.82;transition:opacity .2s,transform .16s}
+.jring.on{opacity:1;border-color:#d4faff;transition:opacity .06s,transform 0s}
+.jpuck{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;border:2px solid #dffcff;background:radial-gradient(circle at 40% 32%,#cdfbffd9,#37c4e6b0);box-shadow:0 0 12px #52e0ff80;transform:translate(var(--px,0px),var(--py,0px))}
+.jc{position:absolute;width:19%;height:19%;color:#bff5ff;opacity:.7;stroke-width:3;transition:opacity .08s,color .08s,filter .08s;filter:drop-shadow(0 1px 1px #0008)}
+.jc-l{left:6%;top:40.5%}.jc-r{right:6%;top:40.5%}.jc-d{left:40.5%;bottom:5%}
+.jc.on{opacity:1;color:#fff;filter:drop-shadow(0 0 5px #7defff)}
+.jring.push .jpuck{border-color:#fff;box-shadow:0 0 0 4px #7defff59,0 0 18px #dffcff}
+.ring.round{border-radius:50%}
+@media(prefers-reduced-motion:reduce){.touch,.touch *{transition:none!important}}
+.jcap{position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:#c9f6ff;text-shadow:0 1px 2px #000d,0 0 6px #000b;pointer-events:none;transition:opacity .12s}
+.jring.on .jcap{opacity:0}
+.touch .jump.dim,.orbw.dim,.jring.dim{opacity:.22}
 .player,footer .center{display:none}
 .rotate{display:none}
 }
@@ -124,15 +145,12 @@ footer .center svg{width:16px;height:16px}
 .rotate{display:flex;grid-column:1/-1;grid-row:2;justify-self:stretch;width:100%;align-self:center;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#8fa3e6;font-size:15px;font-weight:700;line-height:1.4}
 .rotate svg{width:44px;height:44px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:turn 3.2s ease-in-out infinite}
 @keyframes turn{0%,45%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}@media(prefers-reduced-motion:reduce){.rotate svg{animation:none}}
-.touch{grid-row:3;align-items:stretch;align-self:end;gap:8px}.pad{grid-column:1}.acts{grid-column:2}
-.pad button{flex:1;width:auto}.pad [data-key=KeyS]{flex:.82;width:auto}.acts button{flex:1;width:auto}.acts [data-key=KeyF]{flex:1.55;width:auto;font-size:21px}
-.touch button svg{width:calc(var(--tb)*.55);height:calc(var(--tb)*.55)}
+.touch{position:relative;grid-row:2/4;align-self:stretch;min-height:0;--od:clamp(60px,18.5cqw,92px);--jx:1.25;--m:6px;--b:14px;--rl:12px;--rb:14px}.pad{grid-column:1/-1;justify-self:start;width:44%;height:100%}.acts{grid-column:1/-1;justify-self:end;width:56%;height:100%}
 #app:has(#menu:not([hidden])) .touch,#app:has(#menu:not([hidden])) footer .center{visibility:hidden}
 #app:has(#menu:not([hidden])) .rotate{grid-row:2/4;align-self:end;flex-direction:row;font-size:14px;margin-bottom:6px}
 #app:has(#menu:not([hidden])) .rotate svg{width:24px;height:24px}
-.touch button{min-width:44px}
 }
-@media(pointer:coarse) and (max-aspect-ratio:1/1) and (max-width:359px){#ver{display:none}footer{padding:12px 4px;gap:10px 8px}.touch{gap:4px}.pad button,.acts button{min-width:44px}}
+@media(pointer:coarse) and (max-aspect-ratio:1/1) and (max-width:359px){#ver{display:none}footer{padding:12px 4px;gap:10px 8px}}
 /* 모바일 · 가로 */
 @media(pointer:coarse) and (min-aspect-ratio:1/1){
 #app{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr;--gut:clamp(60px,13cqh,110px);--fw:min(calc(100cqh*1.84615),calc(100cqw - 2*var(--gut)));--tb:clamp(48px,14cqh,78px);--ti:calc(var(--tb)*.46);--ci:clamp(44px,13.5cqh,64px);padding:max(4px,var(--sat)) max(6px,var(--sar)) max(4px,var(--sab)) max(6px,var(--sal))}
@@ -141,8 +159,9 @@ header,footer{display:contents}
 #ver{grid-column:1;grid-row:1;align-self:start;justify-self:start;margin:24px 0 0 2px;font-size:11px}
 nav{grid-column:3;grid-row:1;align-self:start;justify-self:end;flex-direction:column;gap:6px}
 #field{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:var(--fw)}
-.touch{align-self:end;margin-bottom:4px}.pad{grid-column:1;grid-row:2;justify-self:start}.acts{grid-column:3;grid-row:2;justify-self:end}
-.touch button small{display:none}.acts [data-key=KeyW] small,.pad [data-key=KeyS] small{display:none}
+nav{position:relative;z-index:3}
+.pad{left:0;bottom:0;width:clamp(190px,32cqw,330px);height:min(60cqh,calc(100cqh - 120px));--rl:max(36px,calc(var(--sal) + 12px));--rb:calc(var(--b) + 4px)}
+.acts{right:0;bottom:0;width:calc(var(--m) + var(--hd)/2 + var(--od)*var(--jx) + var(--jd)/2 + 40px);height:min(46cqh,calc(100cqh - 214px))}
 #app:has(#menu:not([hidden])) .touch{visibility:hidden}
 #menu{padding-top:15.65%;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:start;gap:8px 10px;overflow-y:auto}
 #menu>*{grid-column:1/-1;justify-self:center}
@@ -248,13 +267,13 @@ html.boot nav button{visibility:hidden}
 <div class="center"><svg viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3 1h10v1h3v5h-1v1h-2v1h-2v1H9v3h3v2H4v-2h3v-3H5V9H3V8H1V7H0V2h3zM1.5 3.5v3h2v-3zm11 0v3h2v-3z"/><path fill="#fff7ba" d="M5 2h2v5H5z"/></svg>5점 선승</div>
 <div class="player" id="right" style="--pc:#ff8595"><b>2P</b><div class="controls"><kbd>←</kbd><kbd>→</kbd><span>이동</span></div><div class="controls"><kbd>↑</kbd><span>점프</span></div><div class="controls"><kbd>L</kbd><span>스매시</span></div><div class="controls"><kbd>↓</kbd><span>아래 조준</span></div></div>
 <div class="player" id="single" style="--pc:#ff8595" hidden><div class="controls"><kbd>P</kbd><span>일시정지</span></div><div class="controls"><kbd>M</kbd><span>소리</span></div><b>CPU</b></div>
-<div class="rotate" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.4h2"/></svg>가로로 돌리면 코트가 훨씬 크게 보여요</div><div class="touch pad" role="group" aria-label="이동"><button data-key="KeyA" aria-label="왼쪽 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button data-key="KeyS" aria-label="아래 · 스매시 방향 조준"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg><small>조준</small></button><button data-key="KeyD" aria-label="오른쪽 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="touch acts" role="group" aria-label="점프와 스매시"><button data-key="KeyW" aria-label="점프"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg><small>점프</small></button><button data-key="KeyF" aria-label="스매시">스매시</button></div>
+<div class="rotate" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.4h2"/></svg>가로로 돌리면 코트가 훨씬 크게 보여요</div><div class="touch pad" role="group" aria-label="이동 조이스틱: 왼쪽 아래를 누르고 좌우로 밀어 이동, 아래로 밀면 내리꽂기 조준"><div class="jring" aria-hidden="true"><svg class="jc jc-l" data-key="KeyA" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg class="jc jc-r" data-key="KeyD" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="jc jc-d" data-key="KeyS" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg><i class="jpuck"></i><span class="jcap">이동</span></div></div><div class="touch acts" role="group" aria-label="점프와 스매시"><button data-key="KeyW" class="jump" aria-label="점프"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg><small>점프</small></button><div class="orbw" data-aim=""><i class="halo" aria-hidden="true"></i><button data-key="KeyF" class="orb" aria-label="스매시. 누른 채 밀면 방향 조준: 앞 직선, 뒤 드롭, 아래 내리꽂기">스매시</button><span class="aim aim-l" data-k="b" aria-hidden="true"><i>←</i><b>드롭</b></span><span class="aim aim-r" data-k="f" aria-hidden="true"><i>→</i><b>직선</b></span><span class="aim aim-d" data-k="d" aria-hidden="true"><i>↓</i><b>내리꽂기</b></span></div></div>
 </footer></main>
 <!-- Lunar landscape and Earth: Apollo 17 / NASA (lunar photo scanned by Kipp Teague), adapted for the court. Meissa mark: Meissa. -->
 <script>
 'use strict';
 document.documentElement.classList.remove('boot');
-const APP_VERSION='v2.7.0';
+const APP_VERSION='v2.8.0';
 const $=id=>document.getElementById(id),cv=document.querySelector("canvas");let c=cv.getContext("2d");
 const crew=new Image;
 const icons={volume:'M11 4 5 9H2v6h3l6 5z M15 8q4 4 0 8M18 5q7 7 0 14',mute:'M11 4 5 9H2v6h3l6 5zM16 9l6 6M22 9l-6 6',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3q-2 1-2 2.7M12 17v.1',full:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',small:'M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5',pause:'M8 5v14M16 5v14',close:'M5 5l14 14M5 19 19 5',duo:'M14 20v-2a6 5 0 0 0-12 0v2M11.5 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 13q5 .5 5 5v2',solo:'M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M12 7V3M10 3h4M8 12v3M16 12v3',start:'M5 3v18l15-9z'};
@@ -302,8 +321,9 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exi
 if(!document.fullscreenEnabled)$('full').hidden=true;
 document.onfullscreenchange=()=>{$('full').innerHTML=icon(document.fullscreenElement?'small':'full');$('full').title=document.fullscreenElement?'전체 화면 종료':'전체 화면';$('full').setAttribute('aria-label',$('full').title);if(touch)try{document.fullscreenElement?screen.orientation.lock('landscape').catch(()=>{}):screen.orientation.unlock()}catch{}};
 if(touch)mode(true);
-$('how').closest('.rule').insertAdjacentHTML('beforebegin','<div class="rule"><b>슬라이딩</b><span>땅에서 방향키(터치는 방향 버튼)를 누른 채 스매시 키를 누르면 그쪽으로 몸을 날려요. 낮게 떨어지는 공도 받아 올릴 수 있지만, 끝나면 잠깐 움직이지 못해요.'+(touch?' 터치에서는 낮고 먼 공일 때만 슬라이딩하고, 아니면 평범한 스윙이에요.':'')+'</span></div>');
-function howTouch(){return '왼쪽 엄지로 ← → 이동, ↓ 스매시 방향 조준 · 오른쪽 엄지로 ↑ 점프와 스매시.'+(kbd?'':' 2인 대전은 키보드가 필요해요.')+'<br>땅에서 이동 + 스매시: 낮고 먼 공이면 슬라이딩<br>'+(innerWidth<innerHeight?'화면을 가로로 돌리면 코트가 훨씬 크게 보여요. ':'')+(document.fullscreenEnabled?'위쪽 전체 화면 버튼을 눌러 보세요.':'공유 → 홈 화면에 추가하면 앱처럼 전체 화면으로 즐겨요.')}
+$('how').closest('.rule').insertAdjacentHTML('beforebegin','<div class="rule"><b>슬라이딩</b><span>땅에서 방향키를 누른 채 스매시 키를 누르면 그쪽으로 몸을 날려요. 낮게 떨어지는 공도 받아 올릴 수 있지만, 끝나면 잠깐 움직이지 못해요.'+(touch?' 터치에서는 조이스틱을 끝까지 민 채 스매시하거나 스매시를 옆으로 밀었을 때, 낮고 먼 공일 때만 슬라이딩하고 아니면 평범한 스윙이에요.':'')+'</span></div>');
+if(touch){const sp=[...document.querySelectorAll('#guide .rule')].find(r=>r.firstElementChild?.textContent==='스매시')?.querySelector('span');if(sp)sp.append(' 터치에서는 스매시를 누른 채 앞·뒤·아래로 밀어서 방향을 골라도 돼요.')}
+function howTouch(){return '왼쪽 엄지로 화면 왼쪽 아래를 누르고 밀면 이동해요. 아래로 밀면 내리꽂기 조준이에요. 오른쪽 엄지로 점프, 스매시는 누른 채 밀어서 방향을 골라요: 앞으로 직선, 뒤로 드롭, 아래로 내리꽂기.'+(kbd?'':' 2인 대전은 키보드가 필요해요.')+'<br>땅에서 조이스틱을 끝까지 밀고 스매시(또는 스매시를 옆으로 밀기): 낮고 먼 공이면 슬라이딩<br>'+(innerWidth<innerHeight?'화면을 가로로 돌리면 코트가 훨씬 크게 보여요. ':'')+(document.fullscreenEnabled?'위쪽 전체 화면 버튼을 눌러 보세요.':'공유 → 홈 화면에 추가하면 앱처럼 전체 화면으로 즐겨요.')}
 const KEY_ACTIONS={left:'왼쪽 이동',right:'오른쪽 이동',jump:'점프',hit:'스매시',down:'아래(스매시 조준)'},KEY_SYS=['KeyP','KeyM','Space','Enter','Escape'],KEY_STORE='moon-volley-keys';
 const KEY_DEFAULT={p1:{left:['KeyA'],right:['KeyD'],jump:['KeyW'],hit:['KeyF'],down:['KeyS']},p2:{left:['ArrowLeft'],right:['ArrowRight'],jump:['ArrowUp'],hit:['KeyL','Slash'],down:['ArrowDown']}};
 const KEY_NAMES={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Slash:'/',Period:'.',Comma:',',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',ShiftLeft:'L Shift',ShiftRight:'R Shift',CapsLock:'Caps',Backspace:'⌫',Escape:'Esc'};
@@ -336,12 +356,61 @@ function tSync(quiet){const now=new Set();for(const s of tPtr.values())for(const
  for(const k of now)if(!tOn.has(k)){press(touchKey(k));if(!quiet&&state==='live'&&grace<=0&&(k==='KeyW'||k==='KeyF'))buzz(12)}
  for(const k of tOn)if(!now.has(k))held.delete(touchKey(k));
  tOn=now;for(const b of tBtns)b.classList.toggle('on',now.has(b.dataset.key))}
-function tKeys(g,x,y,end,up){const bs=[...g.children],gap=(parseFloat(getComputedStyle(g).columnGap)||8)/2+1,ks=new Set();
- bs.forEach((b,i)=>{const r=b.getBoundingClientRect();if(x>=r.left-(i?gap:end)&&x<=r.right+(i<bs.length-1?gap:end)&&y>=r.top-up&&y<=r.bottom+up)ks.add(b.dataset.key)});return ks}
-for(const g of document.querySelectorAll('.touch')){const pad=g.classList.contains('pad'),end=pad?44:6,up=pad?64:6;
- g.addEventListener('pointerdown',e=>{e.preventDefault();const ks=tKeys(g,e.clientX,e.clientY,end,up);if(!ks.size)return;g.setPointerCapture(e.pointerId);tPtr.set(e.pointerId,ks);tSync()});
- if(pad)g.addEventListener('pointermove',e=>{if(tPtr.has(e.pointerId)){tPtr.set(e.pointerId,tKeys(g,e.clientX,e.clientY,end,up));tSync()}});
- for(const t of ['pointerup','pointercancel','lostpointercapture'])g.addEventListener(t,e=>{if(tPtr.delete(e.pointerId))tSync()})}
+/* 왼쪽: 플로팅 조이스틱(좌우 = 이동, 아래 = 아래 조준 S). 오른쪽: 점프 · 스매시 오브(눌러서 스매시, 누른 채 밀면 방향 조준).
+   모두 기존 입력 경로(tPtr → tSync → press/held)를 그대로 쓴다. 조준 밀기는 스윙이 끝날 때까지만 방향 키를 덮어쓴다. */
+const tPad=document.querySelector('.touch.pad'),tActs=document.querySelector('.touch.acts'),tRing=tPad.querySelector('.jring'),tOrb=tActs.querySelector('.orbw'),tJump=tActs.querySelector('.jump'),tAimEl=[...tOrb.querySelectorAll('.aim')],tFlicks=new Map();
+let tStick=null,tAim=null,tFlash=null,tFwd=1,tGeo=null,tRefire=0;const SLIDE_PUSH=.55;
+const tMe=()=>players[online.role==='guest'?1:0],tR=e=>{const r=e.getBoundingClientRect();return {x:r.left,y:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height,cx:(r.left+r.right)/2,cy:(r.top+r.bottom)/2}};
+function tG(){if(!tGeo){const tf=tRing.style.transform;tRing.style.transform='';tGeo={pad:tR(tPad),ring:tR(tRing),jump:tR(tJump),halo:tR(tOrb),orbR:tOrb.querySelector('.orb').offsetWidth/2,cv:tR(cv)};tRing.style.transform=tf}return tGeo}
+for(const t of ['resize','orientationchange'])addEventListener(t,()=>{tGeo=null});
+function tApply(){if(tStick)tPtr.set(tStick.id,tAim?new Set():tStick.keys);if(tAim)tPtr.set('aim',tAim.keys);else tPtr.delete('aim');tSync();
+ let a='';if(tOn.has('KeyS'))a='d';else{const ax=(tOn.has('KeyD')?1:0)-(tOn.has('KeyA')?1:0);a=ax*tFwd>0?'f':ax*tFwd<0?'b':''}
+ const fl=[...tFlicks.values()].find(x=>x.fl);if(fl)a=fl.fl;else if(tFlash)a=tFlash.k; // 민 방향 라벨은 손가락이 닿아 있는 동안과 뗀 뒤 0.3초 동안 켜 둔다
+ if(tOrb.dataset.aim!==a)tOrb.dataset.aim=a;tRing.classList.toggle('on',!!tStick);
+ for(const d of tDims)if(d.on&&(d.k?tOn.has(d.k):tStick)){d.on=0;d.el.classList.remove('dim')}}
+// 조이스틱: 손가락이 닿은 곳이 원점. 데드존 안에서는 가만히 서 있고, 링 밖으로 끌면 원점이 따라와서 방향 전환이 빠르다.
+function jShow(){const g=tG(),R=tStick.R;tRing.style.transform='translate('+(clamp(tStick.ox,g.ring.cx-8,g.pad.r-R-6)-g.ring.cx)+'px,'+(clamp(tStick.oy,g.pad.y+R,g.ring.cy+6)-g.ring.cy)+'px)'}
+function jMove(x,y){const s=tStick,R=s.R;let dx=x-s.ox,dy=y-s.oy;const m=Math.hypot(dx,dy);
+ if(m>R){const k=(m-R)/m;s.ox+=dx*k;s.oy+=dy*k;dx=x-s.ox;dy=y-s.oy;jShow()}
+ s.dx=dx;tRing.classList.toggle('push',Math.abs(dx)>=R*SLIDE_PUSH);
+ const dead=R*.26,l=dx<=-(s.l?dead*.6:dead),r=dx>=(s.r?dead*.6:dead),dmin=Math.max(R*.5,Math.abs(dx)*.7),d=dy>=(s.d?dmin*.7:dmin);
+ const q=Math.min(1,R*.56/(Math.hypot(dx,dy)||1));tRing.style.setProperty('--px',dx*q+'px');tRing.style.setProperty('--py',dy*q+'px');
+ if(l!==s.l||r!==s.r||d!==s.d){s.l=l;s.r=r;s.d=d;s.keys=new Set([l&&'KeyA',r&&'KeyD',d&&'KeyS'].filter(Boolean));tApply()}}
+function jEnd(e){if(!tStick||e.pointerId!==tStick.id)return;tPtr.delete(tStick.id);tStick=null;tRing.style.transform='';tRing.style.removeProperty('--px');tRing.style.removeProperty('--py');tRing.classList.remove('push');tApply()}
+tPad.addEventListener('pointerdown',e=>{e.preventDefault();if(tStick||(e.pointerType==='mouse'&&e.button))return;tPad.setPointerCapture(e.pointerId);
+ tStick={id:e.pointerId,ox:e.clientX,oy:e.clientY,R:tG().ring.w/2,dx:0,keys:new Set(),l:0,r:0,d:0};jShow();tApply()});
+tPad.addEventListener('pointermove',e=>{if(tStick&&e.pointerId===tStick.id)jMove(e.clientX,e.clientY)});
+for(const t of ['pointerup','pointercancel','lostpointercapture'])tPad.addEventListener(t,jEnd);
+// 점프/스매시: 가장 가까운 버튼을 고르므로 두 버튼 사이에 빈 틈이 없다. 누른 채 옮기면(롤) 양쪽 방향 모두 바로 넘어간다.
+function aPick(x,y,cur){const g=tG(),sj=Math.hypot(x-g.jump.cx,y-g.jump.cy)-g.jump.w/2,so=Math.hypot(x-g.halo.cx,y-g.halo.cy)-g.orbR;
+ return !cur?(so<=sj?'KeyF':'KeyW'):cur==='KeyF'?(sj<so-10?'KeyW':'KeyF'):(so<sj-10?'KeyF':'KeyW')}
+tActs.addEventListener('pointerdown',e=>{e.preventDefault();if(e.pointerType==='mouse'&&e.button)return;tActs.setPointerCapture(e.pointerId);
+ const b=aPick(e.clientX,e.clientY);tFlicks.set(e.pointerId,{b,sx:e.clientX,sy:e.clientY,roll:0,fl:0});tPtr.set(e.pointerId,new Set([b]));tApply()});
+tActs.addEventListener('pointermove',e=>{const a=tFlicks.get(e.pointerId);if(!a)return;const nb=aPick(e.clientX,e.clientY,a.b);
+ if(nb!==a.b){a.b=nb;a.roll=1;tPtr.set(e.pointerId,new Set([nb]));tApply();return}
+ if(a.b==='KeyF'&&!a.roll&&!a.fl)tFlick(a,e.clientX-a.sx,e.clientY-a.sy)});
+for(const t of ['pointerup','pointercancel','lostpointercapture'])tActs.addEventListener(t,e=>{const a=tFlicks.get(e.pointerId);if(a&&tFlicks.delete(e.pointerId)){if(a.fl)tFlash={k:a.fl,until:performance.now()+300};tPtr.delete(e.pointerId);tApply()}});
+// 밀기: 앞(상대 쪽) = 직선, 뒤 = 드롭, 아래 = 내리꽂기. 스윙은 눌렀을 때 이미 시작됐고, 공이 닿는 순간(smashMode)까지 방향 키만 덮어쓴다.
+function tFlick(a,dx,dy){if(Math.hypot(dx,dy)<Math.max(14,tG().orbR*.5))return;
+ const k=dy>0&&dy>=Math.abs(dx)?'d':Math.abs(dx)>Math.abs(dy)?((dx>0)===(tFwd>0)?'f':'b'):'';if(!k)return;
+ a.fl=k;const me=tMe();tAim={keys:new Set([k==='d'?'KeyS':(k==='f')===(tFwd>0)?'KeyD':'KeyA']),t:performance.now(),h:me.hit};tApply();
+ // 땅에서 옆으로 밀면 그 방향 슬라이딩, 쿨다운 때문에 처음 눌림이 무시됐다면 지금 스윙. 키 반영 뒤 한 프레임 기다려야 p.axis가 맞다.
+ if(me.y>=floor&&k!=='d'||me.swing<=0&&me.cool<=0)requestAnimationFrame(()=>{const c=touchKey('KeyF');held.delete(c);tRefire=1;try{press(c)}finally{tRefire=0}if(!tOn.has('KeyF'))held.delete(c)})}
+// 프레임마다: 조준 덮어쓰기 해제, 온라인 게스트일 때 앞/뒤 라벨 맞바꿈, GC7 가림 방지(공·선수가 밑에 있으면 컨트롤을 흐리게)
+const tDims=[{el:tJump,k:'KeyW',on:0,u:0,q:g=>g.jump},{el:tOrb,k:'KeyF',on:0,u:0,q:g=>g.halo},{el:tRing,k:'',on:0,u:0,q:g=>g.ring}];let tLast=0;
+function tLabels(){const [l,r]=tFwd>0?['b','f']:['f','b'];for(const [el,k] of [[tAimEl[0],l],[tAimEl[1],r]]){el.dataset.k=k;el.lastChild.textContent=k==='f'?'직선':'드롭'}tApply()}
+function tFrame(now){requestAnimationFrame(tFrame);const me=tMe();
+ if(tFlash&&now>tFlash.until){tFlash=null;tApply()}
+ if(tAim){const age=now-tAim.t;if(age>450||(age>40&&me.swing<=0)||me.hit>tAim.h+.02||!['live','ready','coach'].includes(state)){tAim=null;tApply()}}
+ if(me.d!==tFwd){tFwd=me.d;tLabels()}
+ if(now-tLast<33)return;tLast=now;
+ const g=tG(),c=g.cv,sx=c.w/1200,sy=c.h/650,B=(x0,y0,x1,y1)=>[c.x+x0*sx,c.y+y0*sy,c.x+x1*sx,c.y+y1*sy],play=state!=='menu'&&state!=='coach',
+  boxes=play?[B(ball.x-30,ball.y-30,ball.x+30,ball.y+30),B(me.x-60,me.y-175,me.x+60,me.y+12)]:[];
+ for(const d of tDims){const q=d.q(g);if(boxes.some(b=>b[0]<q.r&&b[2]>q.x&&b[1]<q.b&&b[3]>q.y))d.u=now+200;
+  const dim=play&&now<d.u&&!(d.k?tOn.has(d.k):tStick);if(dim!==d.on){d.on=dim;d.el.classList.toggle('dim',dim)}}}
+// 일시정지 · 앱 전환 · 화면 회전은 tPtr.clear()로 눌린 손가락을 모두 놓은 것으로 친다. 조이스틱 · 오브 · 조준 상태도 같이 비운다(손가락은 뗐다 다시 눌러야 다시 먹는다).
+{const pc=tPtr.clear.bind(tPtr);tPtr.clear=()=>{pc();tStick=tAim=tFlash=null;tFlicks.clear();tRing.classList.remove('push');tRing.style.transform='';tRing.style.removeProperty('--px');tRing.style.removeProperty('--py');tApply()}}
+if(touch)requestAnimationFrame(tFrame);
 {const hc=held.clear.bind(held);held.clear=()=>{hc();tOn=new Set();queueMicrotask(()=>tSync(true))}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){unlock();needDraw=true;if(wakeWanted(state))keepAwake(true)}});
 for(const t of ['gesturestart','gesturechange','gestureend'])document.addEventListener(t,e=>e.preventDefault());
@@ -371,8 +440,13 @@ const SLIDE=.45,STUN=.24;
 function trySlide(p){if(p.slide>0||p.stun>0)return true;if(p.y<floor||!p.axis||!slideWanted(p))return false;slide(p,Math.sign(p.axis));return true}
 // 터치의 스매시 버튼은 이동 중에도 누르기 쉬워서, 땅에서 누를 때마다 슬라이딩하면 0.7초 동안 못 움직인다.
 // 터치로 누를 때는 낮고 먼 공이 내 쪽으로 올 때만 슬라이딩하고, 아니면 평범한 스윙으로 처리한다. 키보드는 그대로.
+// 조이스틱: 데드존 근처로 살짝 민 채 누른 스매시는 슬라이딩이 아니다. 링 반지름의 SLIDE_PUSH 이상 밀었거나(tStick.dx), 스매시를 옆으로 민 경우(tRefire)만 의도한 것으로 본다.
 function slideWanted(p){
- if(state==='coach'||(p.i&&solo)||![...tPtr.values()].some(k=>k.has('KeyF')))return true;
+ if(p.i&&solo)return true;
+ const touchPress=tRefire||[...tPtr.values()].some(k=>k.has('KeyF'));
+ if(!touchPress)return true;
+ if(!tRefire&&tStick&&Math.abs(tStick.dx)<tStick.R*SLIDE_PUSH)return false;
+ if(state==='coach')return true;
  if(p.jump>0)return false; // ↑와 스매시를 거의 동시에 누름: 슬라이딩이 아니라 점프 스매시
  const h=floor-R-30,t=Math.max(0,(-ball.vy+Math.sqrt(Math.max(0,ball.vy**2+2*G*(h-ball.y))))/G),x=clamp(ball.x+ball.vx*t,R,1200-R),gap=x-p.x;
  return (x-600)*p.d<0&&t<.6&&Math.abs(gap)>=120&&Math.sign(gap)===Math.sign(p.axis)}
@@ -865,11 +939,12 @@ function endExtras(){
 /* ===== 첫 실행 코치(터치): 이동 · 점프 · 스매시 · 조준 · 슬라이딩을 연습 코트에서 한 번씩 ===== */
 const INTRO_KEY='moonVolleyIntro';let introSeen=false,ci=0,coachAt=0;try{introSeen=localStorage.getItem(INTRO_KEY)==='1'}catch{}
 const COACH=[
- {t:'왼쪽 엄지로 ← → 움직여 보세요',s:'내 캐릭터(왼쪽)가 따라 움직여요.',hl:['.pad'],ok:p=>Math.abs(p.x-257)>70},
- {t:'오른쪽 엄지로 ↑ 점프!',s:'높이 뛸수록 스매시가 잘 들어가요.',hl:['[data-key=KeyW]'],ok:p=>p.y<floor-60},
- {t:'점프한 채 스매시!',s:'공이 닿기 직전에 스매시를 눌러요. 뛰는 중에 누르면 돼요.',hl:['[data-key=KeyW]','[data-key=KeyF]'],ok:p=>p.y<floor-10&&p.swing>0},
- {t:'↓ 로 스매시 방향 조준',s:'↓ 를 누른 채 스매시하면 가파르게 내리꽂아요. 앞으로 가며 치면 빠른 직선, 뒤로 가며 치면 네트 앞 드롭이에요.',hl:['[data-key=KeyS]','[data-key=KeyF]'],ok:p=>p.dn&&p.swing>0},
- {t:'땅에서는 슬라이딩',s:'땅에서 ← 또는 → 를 누른 채 스매시하면 몸을 날려 먼 공을 받아요. 끝나면 잠깐 멈춰요.',hl:['.pad','[data-key=KeyF]'],ok:p=>p.slide>0}];
+ {t:'왼쪽 아래를 누르고 좌우로 밀어 보세요',s:'손가락이 닿은 곳에 조이스틱이 생겨요. 밀면 내 캐릭터(왼쪽)가 따라 움직여요.',hl:['.jring'],ok:p=>Math.abs(p.x-257)>70},
+ {t:'오른쪽 엄지로 점프!',s:'점프 버튼을 눌러요. 높이 뛸수록 스매시가 잘 들어가요.',hl:['.jump'],ok:p=>p.y<floor-60},
+ {t:'점프한 채 스매시!',s:'공이 닿기 직전에 스매시를 눌러요. 점프에서 스매시로 엄지를 밀어 옮겨도 돼요.',hl:['.jump','.orb'],ok:p=>p.y<floor-10&&p.swing>0},
+ {t:'조이스틱을 아래로 밀고 스매시',s:'아래로 민 채 스매시하면 가파르게 내리꽂아요. 앞으로 밀면 빠른 직선, 뒤로 밀면 네트 앞 드롭이에요.',hl:['.jring','.orb'],ok:p=>p.dn&&p.swing>0&&!tAim},
+ {t:'스매시를 밀어서 방향 조준',s:'스매시를 누른 채 앞(→)으로 밀면 직선, 뒤(←)는 드롭, 아래(↓)는 내리꽂기예요. 조이스틱 없이도 돼요.',hl:['.orbw'],ok:p=>!!tAim&&p.swing>0&&p.y<floor-10},
+ {t:'땅에서는 슬라이딩',s:'땅에서 조이스틱을 끝까지 민 채 스매시하면(또는 스매시를 옆으로 밀면) 몸을 날려 먼 공을 받아요. 끝나면 잠깐 멈춰요.',hl:['.jring','.orb'],ok:p=>p.slide>0}];
 $('app').insertAdjacentHTML('beforeend','<div id="coach" hidden role="region" aria-label="조작 연습"><div id="coachdots" aria-hidden="true">'+COACH.map(()=>'<i></i>').join('')+'</div><b id="coacht"></b><p id="coachs" aria-live="polite"></p><div class="cbar"><button class="secondary" id="coachskip">건너뛰기</button><button class="cta" id="coachnext">다음</button></div></div><div id="rings" aria-hidden="true"></div>');
 function coachDue(){return touch&&solo&&!online.sel&&!online.role&&!introSeen}
 function coachOpen(){unlock();grace=0;held.clear();score=[0,0];server=0;setup();ball.x=ball.y=-300;change('coach');$('menu').hidden=$('pause').hidden=true;$('overlay').hidden=true;$('app').classList.add('coaching');ci=0;coachAt=0;coachShow()}
@@ -878,7 +953,7 @@ function coachShow(){const st=COACH[ci],last=ci===COACH.length-1;$('coach').hidd
 function coachLayout(){const el=$('coach');if(el.hidden)return;const f=$('field').getBoundingClientRect(),port=matchMedia('(max-aspect-ratio:1/1)').matches;
  if(port){el.style.left=f.left+8+'px';el.style.width=f.width-16+'px';el.style.top=f.bottom+14+'px'}
  else{const w=Math.min(f.width*.8,470);el.style.left=f.left+(f.width-w)/2+'px';el.style.width=w+'px';el.style.top=f.top+10+'px'}
- $('rings').innerHTML=COACH[ci].hl.map(q=>{const r=document.querySelector(q).getBoundingClientRect();return '<div class="ring" style="left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px"></div>'}).join('')}
+ $('rings').innerHTML=COACH[ci].hl.map(q=>{const r=document.querySelector(q).getBoundingClientRect();return '<div class="ring'+(/^\.(jring|jump|orb|orbw)$/.test(q)?' round':'')+'" style="left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px"></div>'}).join('')}
 function coachNext(){coachAt=0;if(ci>=COACH.length-1)return coachFinish();ci++;coachShow()}
 function coachFinish(){introSeen=true;try{localStorage.setItem(INTRO_KEY,'1')}catch{}$('coach').hidden=true;$('rings').innerHTML='';$('app').classList.remove('coaching');start()}
 function coachPress(k){const [s,a]=keyOf(k),p=players[0];if(s!=='p1')return;if(a==='jump')p.jump=.14;if(a==='hit')swing(p)}
