@@ -74,7 +74,7 @@ h2{font-size:24px;margin:0 0 8px}.sub{font-size:15px;margin:0 0 4px}
 .diff{margin-top:0}.diff button{min-width:78px;width:auto;height:44px;font-size:14px}
 .keybtn{margin:0;height:44px;padding:0 16px;border-width:2px;border-radius:12px;font-size:14px;box-shadow:0 3px #070e23}
 #duonote{display:none;margin:0;max-width:300px;text-align:center;font-size:12px;line-height:1.4;color:#ffb4bd}
-#menu:has(#duo[aria-pressed=true]) #duonote{display:block}
+#menu.duohint #duonote{display:block}
 /* 온라인 로비 */
 #online{margin:0;padding:12px 14px;gap:8px 12px;border-width:2px;border-radius:14px;box-shadow:0 3px #070e23}
 #online .row{gap:8px}#online .cta{flex:1 1 auto;width:auto;min-height:0;height:46px;margin:0;padding:0 16px;font-size:16px;border-width:2px}
@@ -177,6 +177,55 @@ html.boot nav button{visibility:hidden}
 #overlay #home{margin-top:28px}
 #overlay.confirm #home{min-height:48px;margin-top:22px;padding:0 28px;border-width:2px;border-radius:12px}
 }
+</style>
+<style id="screens">
+/* ===== v2.7.0: 첫 실행 코치 · 경기 종료 안내 · 접근성 · 태블릿 ===== */
+@media(prefers-reduced-motion:reduce){.bind[aria-pressed=true]{animation:none}}
+#nextstep{margin:.9cqw auto 0;max-width:36em;font-size:1.35cqw;line-height:1.45;font-weight:700;color:#ffe05a}
+#overdiff{width:fit-content;margin:.9cqw auto 0}
+.mode button.rec::before{content:'★';margin-right:.3em;color:#ffd84a}
+.mode button.locked{opacity:.45}
+@media(max-aspect-ratio:1/1){#nextstep{font-size:2.1cqw}}
+#coach{position:fixed;z-index:15;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;text-align:center;background:#060e24f2;border:2px solid #6373a5;border-radius:16px;box-shadow:0 4px #070e23,0 10px 26px #0009}
+#coach b{font-size:16px;color:#ffe05a;letter-spacing:-.02em}#coach.ok b::after{content:' ✓';color:#6ee7a0}
+#coach p{margin:0;font-size:13.5px;line-height:1.4;font-weight:600;color:#d7ddf5}
+#coach .cbar{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+#coach .cta{min-height:44px;height:44px;width:auto;margin:0;padding:0 24px;font-size:16px}#coach .secondary{margin:0;min-height:44px;padding:0 14px;font-size:14px}
+#coachdots{display:flex;gap:6px}#coachdots i{width:8px;height:8px;border-radius:50%;background:#44507f}#coachdots i.on{background:#ffd84a}#coachdots i.done{background:#6ee7a0}
+.ring{position:fixed;z-index:15;pointer-events:none;border:3px solid #ffe05a;border-radius:22px;box-shadow:0 0 0 3px #ffe05a33,0 0 18px #ffe05a99;animation:ringpulse 1.1s ease-in-out infinite}
+@keyframes ringpulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+@media(pointer:coarse){
+.mode{flex-wrap:wrap}
+#menu.duohint #duonote{display:block}
+#nextstep{font-size:14px;margin:10px auto 0}
+#overdiff{margin:10px auto 0;width:100%;max-width:360px}#overdiff button{flex:1 1 0;min-width:max-content;padding:0 6px;height:44px;font-size:14px}
+}
+@media(pointer:coarse) and (max-aspect-ratio:1/1){.mode button{flex:1 1 0;min-width:max-content;padding:0 8px}.diff button{flex:1 1 0;min-width:max-content;padding:0 6px}#app.coaching .rotate,#app.coaching footer .center{visibility:hidden}}
+/* 코치: 낮은 가로 화면에서는 작게 */
+@media(pointer:coarse) and (min-aspect-ratio:1/1) and (max-height:430px){#coach{gap:2px;padding:6px 12px 8px}#coach b{font-size:14px}#coach p{font-size:12px;line-height:1.35}#coach .cta{padding:0 20px;font-size:15px}#coach .secondary{font-size:13px}}
+/* 도움말: 낮은 가로 화면에서는 두 열로 */
+@media(pointer:coarse) and (min-aspect-ratio:1/1) and (max-height:430px){
+#guide .panel{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;width:min(92cqw,720px);padding:12px 18px}
+#guide h2{grid-column:1/-1;min-height:44px;margin:0;display:flex;align-items:center;justify-content:center}
+#guide .rule{display:block;margin-top:6px;font-size:13px;line-height:1.4}#guide .rule b{display:inline;width:auto;margin-right:6px}#guide .rule:has(#how){grid-column:1/-1}
+#guide .cta,#guide #coachagain{grid-column:1/-1;margin-top:8px;justify-self:center}
+#guide #coachagain:not([hidden]){grid-column:1;justify-self:end;margin-right:10px;display:inline-flex}#guide #coachagain:not([hidden])+#ok{grid-column:2;justify-self:start}
+}
+/* 태블릿 세로: 조작 버튼 높이를 줄이고 메뉴를 키운다 */
+@media(pointer:coarse) and (max-aspect-ratio:1/1) and (min-width:700px){
+#app{--th:min(clamp(84px,17cqh,150px),112px)}
+#menu{gap:14px;padding-top:24px}
+.mode,#online,#start{max-width:min(600px,76cqw)}.mode button{height:60px;font-size:20px}.diff button{height:56px;font-size:18px}
+#start{min-height:68px;font-size:24px}.keybtn{height:54px;font-size:17px}#duonote{max-width:460px;font-size:15px}
+.rotate{font-size:17px}
+}
+/* 태블릿 가로: 조작 버튼이 코트 아래 빈 공간에 들어가므로 옆 여백을 줄여 코트를 키운다 */
+@media(pointer:coarse) and (min-aspect-ratio:1/1) and (min-width:900px) and (min-height:560px){
+#app{--gut:60px;--fw:min(calc((100cqh - 2*(var(--tb) + 8px))*1.84615),calc(100cqw - 2*var(--gut)))}
+.mode button{min-width:140px;height:52px;font-size:18px}.diff button{min-width:104px;height:50px;font-size:17px}
+#start{width:260px;min-height:60px;font-size:22px}.keybtn{height:50px;font-size:16px}
+}
 </style></head><body>
 <main id="app">
 <header><div class="brand"><img alt="Meissa" src="data:image/webp;base64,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"><b>ARCADE</b></div>
@@ -187,11 +236,12 @@ html.boot nav button{visibility:hidden}
 <canvas width="1800" height="975" aria-label="Moon Volley"></canvas>
 <div id="pulse" aria-hidden="true"></div>
 <div id="menu"><div class="mode" role="group" aria-label="대전 방식"><button id="duo" aria-pressed="true">2인 대전</button><button id="solo" aria-pressed="false">CPU 대전</button></div><button id="start" class="cta">게임 시작</button></div>
-<div id="overlay" class="over" hidden><div class="panel"><h2 id="message"></h2><p class="sub" id="detail"></p><button class="cta" id="primary"></button><button class="secondary" id="home">처음으로</button></div></div>
-<div id="guide" class="over" hidden><div class="panel"><button id="close" aria-label="닫기"></button><h2>게임 방법</h2><div class="rule"><b>승리 조건</b><span>상대 코트 바닥에 공을 떨어뜨리면 1점! 먼저 5점을 얻으면 승리해요.</span></div><div class="rule"><b>받아치기</b><span>공이 몸에 닿으면 자동으로 튕겨요. 좌우로 움직이면서 치면 공의 방향과 거리가 달라져요.</span></div><div class="rule"><b>스매시</b><span>점프 후 공이 닿기 직전에 스매시 키를 누르세요. 그때 ↓ 아래는 가파른 내리꽂기, 앞쪽 이동은 빠른 직선, 뒤쪽 이동은 네트 앞 드롭, 안 누르면 기본 샷이에요.</span></div><div class="rule"><b>조작</b><span id="how">1P는 A · D 이동, W 점프, F 스매시<br>2P는 ← · → 이동, ↑ 점프, L 스매시</span></div><button class="cta" id="ok">확인</button></div></div>
+<div id="overlay" class="over" hidden><div class="panel"><h2 id="message"></h2><p class="sub" id="detail"></p><p id="nextstep" hidden></p><div class="mode diff" id="overdiff" role="group" aria-label="다음 판 CPU 난이도" hidden></div><button class="cta" id="primary"></button><button class="secondary" id="home">처음으로</button></div></div>
+<div id="guide" class="over" hidden><div class="panel"><button id="close" aria-label="닫기"></button><h2>게임 방법</h2><div class="rule"><b>승리 조건</b><span>상대 코트 바닥에 공을 떨어뜨리면 1점! 먼저 5점을 얻으면 승리해요.</span></div><div class="rule"><b>받아치기</b><span>공이 몸에 닿으면 자동으로 튕겨요. 좌우로 움직이면서 치면 공의 방향과 거리가 달라져요.</span></div><div class="rule"><b>스매시</b><span>점프 후 공이 닿기 직전에 스매시 키를 누르세요. 그때 ↓ 아래는 가파른 내리꽂기, 앞쪽 이동은 빠른 직선, 뒤쪽 이동은 네트 앞 드롭, 안 누르면 기본 샷이에요.</span></div><div class="rule"><b>조작</b><span id="how">1P는 A · D 이동, W 점프, F 스매시<br>2P는 ← · → 이동, ↑ 점프, L 스매시</span></div><button class="secondary" id="coachagain" hidden>조작 연습 다시 해 보기</button><button class="cta" id="ok">확인</button></div></div>
 <div id="chars" class="over" hidden><div class="panel"><button id="charx" aria-label="닫기"></button><h2>캐릭터 선택</h2><p class="sub" id="charmsg">1P와 2P가 쓸 캐릭터를 골라 주세요.</p><div class="charrow" style="--pc:#66e9ff" role="group" aria-label="1P 캐릭터"><b>1P</b></div><div class="charrow" style="--pc:#ff8796" role="group" aria-label="2P 캐릭터"><b id="charp2">2P</b></div><button class="cta" id="charok">확인</button></div></div>
 <div id="keys" class="over" hidden><div class="panel"><button id="keyx" aria-label="닫기"></button><h2>조작키 설정</h2><p class="sub" id="keymsg"></p><div id="keygrid" role="group" aria-label="동작별 조작키"></div><button class="secondary" id="keyreset">기본값으로 초기화</button><button class="cta" id="keyok">확인</button></div></div>
 <div id="ping" title="네트워크 지연 (ping)" hidden></div>
+<div id="sr" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 </section>
 <footer>
 <div class="player" style="--pc:#61deff"><b>1P</b><div class="controls"><kbd>A</kbd><kbd>D</kbd><span>이동</span></div><div class="controls"><kbd>W</kbd><span>점프</span></div><div class="controls"><kbd>F</kbd><span>스매시</span></div><div class="controls"><kbd>S</kbd><span>아래 조준</span></div></div>
@@ -204,7 +254,7 @@ html.boot nav button{visibility:hidden}
 <script>
 'use strict';
 document.documentElement.classList.remove('boot');
-const APP_VERSION='v2.6.0';
+const APP_VERSION='v2.7.0';
 const $=id=>document.getElementById(id),cv=document.querySelector("canvas");let c=cv.getContext("2d");
 const crew=new Image;
 const icons={volume:'M11 4 5 9H2v6h3l6 5z M15 8q4 4 0 8M18 5q7 7 0 14',mute:'M11 4 5 9H2v6h3l6 5zM16 9l6 6M22 9l-6 6',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3q-2 1-2 2.7M12 17v.1',full:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',small:'M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5',pause:'M8 5v14M16 5v14',close:'M5 5l14 14M5 19 19 5',duo:'M14 20v-2a6 5 0 0 0-12 0v2M11.5 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 13q5 .5 5 5v2',solo:'M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M12 7V3M10 3h4M8 12v3M16 12v3',start:'M5 3v18l15-9z'};
@@ -215,6 +265,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),
 const colors=['#66e9ff','#ff8796'],accents=['#079eda','#ec416f'],ink='#070e28';
 let state='menu',solo=false,clock=0,elapsed=0,score=[0,0],server=0,winner=0,sound=true,audio,players=[],ball,held=new Set(),effects=[],trail=[],rally=0,slow=0,shake=0,aiTarget=0,aiTime=0,aiJump=false,aiSmash=false,aiErr=0;
 let touch=matchMedia('(pointer:coarse)').matches;
+let kbd=!touch||matchMedia('(any-pointer:fine)').matches; // 터치 기기에 키보드·마우스가 붙어 있는지
 let grace=0,confirming=false,cscale=1.5,needDraw=true,courtCache,titleCache,backGuarded=false,backSkip=0;const GRACE=1.2;
 const online={sel:false,role:null,peer:null,conn:null,fx:[],echo:false,last:'',seq:0,rseq:0,rtt:0,lastPong:0,round:0,hc:0,hs:0,ghc:0};
 const floor=581,net=427,R=24,G=1050;
@@ -234,20 +285,25 @@ function home(){if(online.role)netLeave();grace=0;held.clear();setup();change('m
 let before='menu',pausedAt=0;
 function pause(){if(online.role==='guest'){if(netLost())return netSheet();if(['ready','live','point'].includes(state))netSend({t:'pause'});return}if(!['ready','live','point'].includes(state))return;before=state;pausedAt=elapsed;state='paused';grace=0;setConfirm(false);tPtr.clear();held.clear();keepAwake(false);needDraw=true;renderPause();$('overlay').hidden=false;$('pause').hidden=true}
 function resume(){if(online.role==='guest'){unlock();netSend({t:'resume'});return}if(state!=='paused'||!$('guide').hidden)return;state=before;elapsed=pausedAt;setConfirm(false);$('overlay').hidden=true;$('pause').hidden=false;document.activeElement.blur();unlock();keepAwake(true);if(touch||online.role)grace=GRACE;needDraw=true}
-function help(){if(!$('guide').hidden)return;pause();$('guide').hidden=false;$('ok').focus()}
+function help(){if(!$('guide').hidden)return;pause();renderHow();$('coachagain').hidden=!(touch&&state==='menu'&&!online.sel);$('guide').hidden=false;$('ok').focus({preventScroll:true})}
 function dismiss(){$('guide').hidden=true;document.activeElement.blur()}
-function toggle(){sound=!sound;unlock();$('volume').innerHTML=icon(sound?'volume':'mute');$('volume').title=sound?'소리 끄기 (M)':'소리 켜기 (M)';$('volume').setAttribute('aria-label',$('volume').title);if(sound)beep(550,880)}
-$('duo').onclick=()=>mode(false);$('solo').onclick=()=>mode(true);$('start').onclick=start;$('volume').onclick=toggle;$('pause').onclick=pause;$('primary').onclick=()=>state==='paused'?resume():start();$('home').onclick=homeAsk;$('help').onclick=help;$('ok').onclick=$('close').onclick=dismiss;
-const DIFF={easy:{name:'쉬움',t:[.2,.32],err:100,miss:.35,big:190,jump:.1,smash:.22,aim:.25,speed:265,slide:.2},normal:{name:'보통',t:[.085,.15],err:53,miss:.19,big:125,jump:.29,smash:.57,aim:.5,speed:343,slide:.55},hard:{name:'어려움',t:[.035,.065],err:16,miss:.04,big:70,jump:.6,smash:.9,aim:.8,speed:445,slide:.85}};
-let level='normal',lv=DIFF.normal;try{level=localStorage.getItem('moonVolleyDiff')in DIFF?localStorage.getItem('moonVolleyDiff'):'normal'}catch{}
+function paintSound(){$('volume').innerHTML=icon(sound?'volume':'mute');$('volume').title=sound?'소리 끄기 (M)':'소리 켜기 (M)';$('volume').setAttribute('aria-label',$('volume').title)}
+function toggle(){sound=!sound;unlock();paintSound();try{localStorage.setItem(SOUND_KEY,sound?'1':'0')}catch{}if(sound)beep(550,880)}
+const SOUND_KEY='moonVolleySound';try{if(localStorage.getItem(SOUND_KEY)==='0'){sound=false;paintSound()}}catch{}
+$('duo').onclick=()=>touch&&!kbd?duoHint():mode(false);$('solo').onclick=()=>mode(true);$('start').onclick=()=>coachDue()?coachOpen():start();$('volume').onclick=toggle;$('pause').onclick=pause;$('primary').onclick=()=>state==='paused'?resume():start();$('home').onclick=homeAsk;$('help').onclick=help;$('ok').onclick=$('close').onclick=dismiss;
+// v2.7.0: mid(까다로움)를 보통과 어려움 사이에 추가(값은 두 단계의 중간쯤: 속도 343↔445 → 395 등). 기존 세 단계의 값은 그대로다.
+const DIFF={easy:{name:'쉬움',t:[.2,.32],err:100,miss:.35,big:190,jump:.1,smash:.22,aim:.25,speed:265,slide:.2},normal:{name:'보통',t:[.085,.15],err:53,miss:.19,big:125,jump:.29,smash:.57,aim:.5,speed:343,slide:.55},mid:{name:'까다로움',t:[.06,.105],err:35,miss:.115,big:98,jump:.45,smash:.74,aim:.65,speed:395,slide:.7},hard:{name:'어려움',t:[.035,.065],err:16,miss:.04,big:70,jump:.6,smash:.9,aim:.8,speed:445,slide:.85}};
+// 처음 실행(저장값 없음)인 터치 기기는 쉬움으로 시작. 기본값은 저장하지 않고, 플레이어가 고르거나 추천을 받아들일 때만 저장한다.
+let level=touch?'easy':'normal',lv=DIFF[level],lvSaved=false;try{const v=localStorage.getItem('moonVolleyDiff');if(v in DIFF){level=v;lv=DIFF[v];lvSaved=true}}catch{}
 $('menu').querySelector('.mode').insertAdjacentHTML('afterend','<div class="mode diff" id="diff" role="group" aria-label="CPU 난이도" hidden>'+Object.keys(DIFF).map(k=>'<button data-diff="'+k+'" aria-pressed="false">'+DIFF[k].name+'</button>').join('')+'</div>');
-function difficulty(k){level=k;lv=DIFF[k];for(const b of $('diff').children)b.setAttribute('aria-pressed',b.dataset.diff===k);try{localStorage.setItem('moonVolleyDiff',k)}catch{}}
-for(const b of $('diff').children)b.onclick=()=>difficulty(b.dataset.diff);difficulty(level);
+function difficulty(k,keep){level=k;lv=DIFF[k];for(const b of $('diff').children)b.setAttribute('aria-pressed',b.dataset.diff===k);if(!keep)try{localStorage.setItem('moonVolleyDiff',k);lvSaved=true}catch{}}
+for(const b of $('diff').children)b.onclick=()=>difficulty(b.dataset.diff);difficulty(level,!lvSaved);
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
 if(!document.fullscreenEnabled)$('full').hidden=true;
 document.onfullscreenchange=()=>{$('full').innerHTML=icon(document.fullscreenElement?'small':'full');$('full').title=document.fullscreenElement?'전체 화면 종료':'전체 화면';$('full').setAttribute('aria-label',$('full').title);if(touch)try{document.fullscreenElement?screen.orientation.lock('landscape').catch(()=>{}):screen.orientation.unlock()}catch{}};
-if(touch){mode(true);$('how').textContent='왼쪽 엄지로 ← → 이동, ↓ 스매시 방향 조준 · 오른쪽 엄지로 ↑ 점프와 스매시. 2인 대전은 키보드가 필요해요.'}
-$('how').closest('.rule').insertAdjacentHTML('beforebegin','<div class="rule"><b>슬라이딩</b><span>땅에서 방향키(터치는 방향 버튼)를 누른 채 스매시 키를 누르면 그쪽으로 몸을 날려요. 낮게 떨어지는 공도 받아 올릴 수 있지만, 끝나면 잠깐 움직이지 못해요.</span></div>');if(touch)$('how').insertAdjacentHTML('beforeend','<br>땅에서 이동 + 스매시: 슬라이딩<br>'+(document.fullscreenEnabled?'화면을 가로로 돌리고 위쪽 전체 화면 버튼을 눌러 보세요.':'화면을 가로로 돌리고, 공유 → 홈 화면에 추가하면 앱처럼 전체 화면으로 즐겨요.'));
+if(touch)mode(true);
+$('how').closest('.rule').insertAdjacentHTML('beforebegin','<div class="rule"><b>슬라이딩</b><span>땅에서 방향키(터치는 방향 버튼)를 누른 채 스매시 키를 누르면 그쪽으로 몸을 날려요. 낮게 떨어지는 공도 받아 올릴 수 있지만, 끝나면 잠깐 움직이지 못해요.'+(touch?' 터치에서는 낮고 먼 공일 때만 슬라이딩하고, 아니면 평범한 스윙이에요.':'')+'</span></div>');
+function howTouch(){return '왼쪽 엄지로 ← → 이동, ↓ 스매시 방향 조준 · 오른쪽 엄지로 ↑ 점프와 스매시.'+(kbd?'':' 2인 대전은 키보드가 필요해요.')+'<br>땅에서 이동 + 스매시: 낮고 먼 공이면 슬라이딩<br>'+(innerWidth<innerHeight?'화면을 가로로 돌리면 코트가 훨씬 크게 보여요. ':'')+(document.fullscreenEnabled?'위쪽 전체 화면 버튼을 눌러 보세요.':'공유 → 홈 화면에 추가하면 앱처럼 전체 화면으로 즐겨요.')}
 const KEY_ACTIONS={left:'왼쪽 이동',right:'오른쪽 이동',jump:'점프',hit:'스매시',down:'아래(스매시 조준)'},KEY_SYS=['KeyP','KeyM','Space','Enter','Escape'],KEY_STORE='moon-volley-keys';
 const KEY_DEFAULT={p1:{left:['KeyA'],right:['KeyD'],jump:['KeyW'],hit:['KeyF'],down:['KeyS']},p2:{left:['ArrowLeft'],right:['ArrowRight'],jump:['ArrowUp'],hit:['KeyL','Slash'],down:['ArrowDown']}};
 const KEY_NAMES={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Slash:'/',Period:'.',Comma:',',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',ShiftLeft:'L Shift',ShiftRight:'R Shift',CapsLock:'Caps',Backspace:'⌫',Escape:'Esc'};
@@ -260,7 +316,7 @@ let keymap=loadKeys(),binding=null;
 function keyOf(k){for(const p in keymap)for(const a in keymap[p])if(keymap[p][a].includes(k))return [p,a];return []}
 const down=(p,a)=>keymap[p][a].some(k=>held.has(k)),keyName=k=>k?KEY_NAMES[k]||k.replace(/^(Key|Digit)/,'').replace(/^Numpad/,'Num '):'—',keyText=(l,sep=', ')=>l.length?l.map(keyName).join(sep):'없음',who=(p,a)=>(p==='p1'?'1P ':'2P ')+KEY_ACTIONS[a];
 function touchKey(k){for(const a in KEY_DEFAULT.p1)if(KEY_DEFAULT.p1[a].includes(k))return keymap.p1[a][0]||k;return k}
-function press(k){if(held.has(k))return;held.add(k);if(grace>0||(state!=='live'&&(state!=='ready'||elapsed<.65)))return;let [s,a]=keyOf(k);if(online.role)s=online.role==='host'?'p1':'p2';if(!s||(s==='p2'&&solo))return;let p=players[s==='p2'?1:0];if(a==='jump')p.jump=.14;if(a==='hit')swing(p)}
+function press(k){if(held.has(k))return;held.add(k);if(state==='coach')return coachPress(k);if(grace>0||(state!=='live'&&(state!=='ready'||elapsed<.65)))return;let [s,a]=keyOf(k);if(online.role)s=online.role==='host'?'p1':'p2';if(!s||(s==='p2'&&solo))return;let p=players[s==='p2'?1:0];if(a==='jump')p.jump=.14;if(a==='hit')swing(p)}
 function swing(p){if(trySlide(p))return;if(p.cool<=0){p.swing=.255;p.cool=.39;beep(380,110,.105,.023)}}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.code;
  if(!$('chars').hidden){if(k==='Escape')charsClose();return}
@@ -290,15 +346,15 @@ for(const g of document.querySelectorAll('.touch')){const pad=g.classList.contai
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){unlock();needDraw=true;if(wakeWanted(state))keepAwake(true)}});
 for(const t of ['gesturestart','gesturechange','gestureend'])document.addEventListener(t,e=>e.preventDefault());
 addEventListener('contextmenu',e=>{if(touch&&!e.target.closest('input'))e.preventDefault()});
-if(touch)$('diff').insertAdjacentHTML('afterend','<p id="duonote">2인 대전은 키보드가 필요해요. 폰에서는 CPU 대전이나 온라인을 추천해요.</p>');
+if(touch)$('diff').insertAdjacentHTML('afterend','<p id="duonote">2인 대전은 키보드가 필요해요. 키보드를 연결하고 아무 키나 누르면 열려요. 폰에서는 CPU 대전이나 온라인을 추천해요.</p>');
 icons.keys='M3 6h18q1 0 1 1v10q0 1-1 1H3q-1 0-1-1V7q0-1 1-1M6 10h1M10 10h1M14 10h1M18 10h1M7 14h10';$('keyx').innerHTML=icon('close');
 $('start').insertAdjacentHTML('afterend','<button id="keys-menu" class="keybtn">'+icon('keys')+'조작키 설정</button>');$('home').insertAdjacentHTML('beforebegin','<button class="secondary" id="keys-pause">조작키 설정</button>');if(touch)$('keys-menu').hidden=$('keys-pause').hidden=true;
 function keyMsg(t,warn){$('keymsg').textContent=t;$('keymsg').classList.toggle('warn',!!warn)}
 function renderKeys(){let h='<span></span><b style="color:'+colors[0]+'">1P</b><b style="color:'+colors[1]+'">2P</b>';for(const a in KEY_ACTIONS){h+='<span>'+KEY_ACTIONS[a]+'</span>';for(const p of ['p1','p2']){const on=binding?.p===p&&binding?.a===a;h+='<button class="bind" data-p="'+p+'" data-a="'+a+'" aria-pressed="'+on+'" aria-label="'+who(p,a)+'">'+(on?'키 입력…':keyText(keymap[p][a]).replace(/[<&"]/g,c=>'&#'+c.charCodeAt(0)+';'))+'</button>'}}$('keygrid').innerHTML=h}
 function renderHow(){const t=p=>[keyText(keymap[p].left,' 또는 ')+' · '+keyText(keymap[p].right,' 또는 ')+' 이동',...Object.keys(KEY_ACTIONS).filter(a=>a!=='left'&&a!=='right').map(a=>keyText(keymap[p][a],' 또는 ')+' '+KEY_ACTIONS[a])].join(', ');
- if(!touch)$('how').replaceChildren('1P는 '+t('p1'),document.createElement('br'),'2P는 '+t('p2'),document.createElement('br'),'땅에서 이동 + 스매시: 슬라이딩');
+ if(touch&&!kbd)$('how').innerHTML=howTouch();else $('how').replaceChildren('1P는 '+t('p1'),document.createElement('br'),'2P는 '+t('p2'),document.createElement('br'),'땅에서 이동 + 스매시: 슬라이딩');
  [document.querySelector('.player'),$('right')].forEach((el,i)=>el.querySelectorAll('kbd').forEach((kb,j)=>{const a=['left','right','jump','hit','down'][j];if(a)kb.textContent=keyName(keymap[i?'p2':'p1'][a][0])}))}
-function keysOpen(){if(!$('guide').hidden)return;pause();binding=null;keyMsg('바꿀 동작의 키를 누른 뒤, 새로 쓸 키를 입력하세요.');renderKeys();$('keys').hidden=false;$('keyok').focus()}
+function keysOpen(){if(!$('guide').hidden)return;pause();binding=null;keyMsg('바꿀 동작의 키를 누른 뒤, 새로 쓸 키를 입력하세요.');renderKeys();$('keys').hidden=false;$('keyok').focus({preventScroll:true})}
 function keysClose(){binding=null;$('keys').hidden=true;renderHow();document.activeElement.blur()}
 function bind(k){const {p,a}=binding,focus=()=>$('keygrid').querySelector('[data-p="'+p+'"][data-a="'+a+'"]').focus();
  if(k==='Escape'){binding=null;keyMsg('키 지정을 취소했어요.');renderKeys();return focus()}
@@ -312,7 +368,14 @@ $('keys-menu').onclick=$('keys-pause').onclick=keysOpen;$('keyok').onclick=$('ke
 renderHow();
 function sparks(x,y,color,count=14,power=1){if(online.role&&!online.echo)online.fx.push(['s',Math.round(x),Math.round(y),color,count,power]);for(let i=0;i<count;i++){let a=rnd(0,2*PI),v=rnd(55,320)*power;effects.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a)-70,color:i%3?color:'#fff',life:rnd(.19,.49),size:rnd(2.5,7)})}}
 const SLIDE=.45,STUN=.24;
-function trySlide(p){if(p.slide>0||p.stun>0)return true;if(p.y<floor||!p.axis)return false;slide(p,Math.sign(p.axis));return true}
+function trySlide(p){if(p.slide>0||p.stun>0)return true;if(p.y<floor||!p.axis||!slideWanted(p))return false;slide(p,Math.sign(p.axis));return true}
+// 터치의 스매시 버튼은 이동 중에도 누르기 쉬워서, 땅에서 누를 때마다 슬라이딩하면 0.7초 동안 못 움직인다.
+// 터치로 누를 때는 낮고 먼 공이 내 쪽으로 올 때만 슬라이딩하고, 아니면 평범한 스윙으로 처리한다. 키보드는 그대로.
+function slideWanted(p){
+ if(state==='coach'||(p.i&&solo)||![...tPtr.values()].some(k=>k.has('KeyF')))return true;
+ if(p.jump>0)return false; // ↑와 스매시를 거의 동시에 누름: 슬라이딩이 아니라 점프 스매시
+ const h=floor-R-30,t=Math.max(0,(-ball.vy+Math.sqrt(Math.max(0,ball.vy**2+2*G*(h-ball.y))))/G),x=clamp(ball.x+ball.vx*t,R,1200-R),gap=x-p.x;
+ return (x-600)*p.d<0&&t<.6&&Math.abs(gap)>=120&&Math.sign(gap)===Math.sign(p.axis)}
 function slide(p,dir){p.slide=SLIDE;p.sdir=dir;p.swing=0;p.jump=0;p.vy=-330;p.vx=dir*900;beep(520,170,.2,.05,0,'sawtooth');beep(140,300,.12,.03);sparks(p.x,floor,'#c7d8f3',12,.6)}
 function slideMove(p,dt){
  if(p.i&&solo&&state==='live')aiSlide(p,dt);
@@ -412,6 +475,7 @@ function tick(dt){
  if(grace>0){grace=Math.max(0,grace-dt);clock+=dt;return}
  clock+=dt;elapsed+=dt;shake=Math.max(0,shake-dt);
  if(online.role==='guest'){for(let e of effects){e.life-=dt;e.x+=e.vx*dt;e.vy+=540*dt;e.y+=e.vy*dt}effects=effects.filter(e=>e.life>0);netGuestTick(dt);return}
+ if(state==='coach'){coachTick(dt);return}
  if(state==='menu'||state==='end')return;
  for(let e of effects){e.life-=dt;e.x+=e.vx*dt;e.vy+=540*dt;e.y+=e.vy*dt}effects=effects.filter(e=>e.life>0);
  if(state==='point'){
@@ -437,7 +501,8 @@ const glyph={
  L:['110000','110000','110000','110000','110000','110000','110000','111111','111111'],
  E:['111111','111111','110000','111110','111110','110000','110000','111111','111111'],
  Y:['1100011','1100011','1100011','0110110','0111110','0011100','0011100','0011100','0011100']};
-function title(){const y=Math.round((2+Math.sin(clock*2)*3)*cscale)/cscale;c.drawImage(titleCache,120,y,960,200)}
+let mclock=0; // 장식 애니메이션 시계: 움직임 줄이기 설정이면 멈춤
+function title(){const y=Math.round((2+Math.sin(mclock*2)*3)*cscale)/cscale;c.drawImage(titleCache,120,y,960,200)}
 function titleArt(){
  c.save();c.translate(480,100);c.transform(1,0,-.117,1,0,0);
  let cell=8.95,s='MOON VOLLEY',w=0,tiles=[];
@@ -450,13 +515,13 @@ function titleArt(){
  for(let [x,y,r]of [[-371,31,10],[370,-44,12],[391,-16,5],[-353,-47,5]])sparkle(x,y,r,'#ffeb60');c.restore()
 }
 function satellite(){
- c.save();c.translate(1055+7*Math.cos(clock*.4),146+6*Math.sin(clock*.83));c.rotate(.36+.06*Math.sin(clock));
+ c.save();c.translate(1055+7*Math.cos(mclock*.4),146+6*Math.sin(mclock*.83));c.rotate(.36+.06*Math.sin(mclock));
  for(let d of [-1,1]){
  c.save();c.scale(d,1);rect(0,-4,74,9,'#738ba9');rect(22,-19,64,38,'#091338',3);rect(24,-17,60,34,'#b5d1f1',2);
  for(let i=0;i<4;i++)for(let j=0;j<2;j++){rect(26+14.3*i,-15+j*15.5,13,14,j?'#254fb0':'#416fd1');rect(27+14.3*i,-14+j*15.5,11,2,'#629ff4')}c.restore()}
  rect(-21,-24,42,48,'#0c1834',4);rect(-18,-23,36,43,'#bdcee5',3);rect(-18,-20,23,39,'#f4f9ff',2);rect(-17,-13,34,7,'#ffb837');rect(-17,-12,20,3,'#ffed81');rect(-12,21,24,7,'#5a78ac');rect(-9,28,18,4,'#ffda54');
  line(0,-17,0,-38,'#99accc',5);c.restore();
- c.save();c.translate(1066+7*Math.cos(clock*.4),114+6*Math.sin(clock*.83));c.rotate(.67);c.beginPath();c.arc(0,0,23,0,PI);c.fillStyle='#acbddc';c.fill();c.beginPath();c.ellipse(0,0,23,6,0,0,2*PI);c.fillStyle='#6c83ae';c.fill();line(0,0,0,-12,'#e6f6ff',3);circle(0,-12,4,'#ffdf68');c.restore()
+ c.save();c.translate(1066+7*Math.cos(mclock*.4),114+6*Math.sin(mclock*.83));c.rotate(.67);c.beginPath();c.arc(0,0,23,0,PI);c.fillStyle='#acbddc';c.fill();c.beginPath();c.ellipse(0,0,23,6,0,0,2*PI);c.fillStyle='#6c83ae';c.fill();line(0,0,0,-12,'#e6f6ff',3);circle(0,-12,4,'#ffdf68');c.restore()
 }
 function shadow(x,y,w,a){c.save();c.translate(x,y);c.scale(w,w*.175);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(3,5,21,'+a+')');g.addColorStop(1,'rgba(3,5,21,0)');circle(0,0,1,g);c.restore()}
 function court(){
@@ -484,7 +549,7 @@ function volleyball(x,y,r,rot,hot){
  c.restore();c.rotate(-rot);let g=c.createRadialGradient(-11,-13,0,-8,-9,37);g.addColorStop(0,'#ffffff96');g.addColorStop(.44,'#ffffff00');g.addColorStop(.75,'#05174221');g.addColorStop(1,'#09184d9c');circle(0,0,27.9,g);circle(-9,-13,3,'#fff9');c.restore()
 }
 function drawPlayer(p){
- let titleMode=state==='menu',i=p.i,t=clock+i*1.34,u=p.x,y=p.y,air=p.y<floor,sz=titleMode?235:201;
+ let titleMode=state==='menu',i=p.i,t=(titleMode?mclock:clock)+i*1.34,u=p.x,y=p.y,air=p.y<floor,sz=titleMode?235:201;
  if(titleMode){u=i?924:276;y=564+9*Math.sin(t*2.56)}
  let angle=(titleMode?.095*Math.sin(t*2):p.vx*.00034)+(p.swing>0?.38*p.d:0)-(air?.123*p.d:0);
  let f=(Math.floor(t*(air?12:5))%12)+12*i;
@@ -500,24 +565,32 @@ function drawPlayer(p){
  rect(u-w/2-2,ly-18,w+4,35,ink,9);rect(u-w/2,ly-16,w,30,colors[i],7);text(label(i),u,ly,21,ink);
  c.fillStyle=colors[i];c.beginPath();c.moveTo(u-8,ly+20);c.lineTo(u+8,ly+20);c.lineTo(u,ly+28);c.fill()}
 }
+// 캔버스 1게임px가 화면에서 몇 CSS px인지(hudPx). 작은 화면에서는 점수판을 키우고(hudK 최대 1.6배), 작은 글자는 화면에서 9px 이상이 되게 키운다.
+let hudPx=.96,hudK=1;
+function hudSize(){hudPx=cv.clientWidth/1200||hudPx;hudK=clamp(13/(23*hudPx),1,1.6);needDraw=true}
+hudSize();if(window.ResizeObserver)new ResizeObserver(hudSize).observe(cv);
 function hud(){
- rect(475,20,250,70,'#070c22dd',19);rect(478,23,244,64,'#202b52',16);rect(480,25,240,60,'#0e1633',14);
+ if(state==='coach')return;
+ const k=hudK,ts=clamp(9/(hudPx*k),12,21),tb=ts-12; // ts: 작은 글자 크기(게임px), tb: 그만큼 늘어나는 판 높이
+ c.save();c.translate(600,20);c.scale(k,k);c.translate(-600,-20);
+ rect(475,20,250,70+tb,'#070c22dd',19);rect(478,23,244,64+tb,'#202b52',16);rect(480,25,240,60+tb,'#0e1633',14);
  for(let i=0;i<2;i++){text(label(i),i?686:514,i&&solo?55:56,i&&solo?19:23,colors[i]);text(score[i],i?635:565,57,39)}
- rect(597,46,6,6,'#889ac6');rect(597,61,6,6,'#889ac6');if(solo)text(lv.name,686,75,12,'#9fb0dd',800);if(online.role){text('YOU',online.role==='host'?514:686,77,11,'#ffe05a',800)}
+ rect(597,46,6,6,'#889ac6');rect(597,61,6,6,'#889ac6');if(solo)text(lv.name,686,75+tb/2,ts,'#9fb0dd',800);if(online.role){text('YOU',online.role==='host'?514:686,77+tb/2,ts,'#ffe05a',800)}
+ c.restore();
  if(state==='ready')text(elapsed<.63?label(server)+' SERVE':'GO!',600,205,elapsed<.63?42:62,elapsed<.63?colors[server]:'#ffe457',10);
  if(grace>0)graceCount();
- if(state==='point'){text(label(winner)+' +1',600,214,72,colors[winner],13);if(rally>2)text(rally+' RALLY',600,272,21,'#ffde70',6)}
+ if(state==='point'){text(label(winner)+' +1',600,214,72,colors[winner],13);if(rally>2)text(rally+' RALLY',600,272,Math.max(21,Math.min(30,9/hudPx)),'#ffde70',6)}
 }
 function draw(){
-  c.setTransform(cscale,0,0,cscale,0,0);c.clearRect(0,0,1200,650);c.save();
- if(shake>0&&state!=='paused')c.translate(rnd(-1,1)*shake*25,rnd(-1,1)*shake*25);
+  c.setTransform(cscale,0,0,cscale,0,0);c.clearRect(0,0,1200,650);c.save();mclock=pulseCalm.matches?0:clock;
+ if(shake>0&&state!=='paused'&&!pulseCalm.matches)c.translate(rnd(-1,1)*shake*25,rnd(-1,1)*shake*25);
  for(let i=0;i<27;i++){
  let x=(i*137.63+64)%1170,y=(i*93.4+34)%389;
- let q=.5+.5*Math.sin(i*6.33+clock*2.4);sparkle(x,y,1+(i%6===0?6:3)*q,i%5===1?'#ffec86':'#daf5ff')}
- let s=(clock%7)*1.3;if(s<1.3){let x=980-368*s,y=45+210*s;c.globalAlpha=Math.max(0,Math.sin(s*PI/1.3));let grad=c.createLinearGradient(x,y,x+104,y-59);grad.addColorStop(0,'#c6eaff');grad.addColorStop(1,'#72c3ff00');line(x,y,x+104,y-59,grad,2);sparkle(x,y,4,'#fff');c.globalAlpha=1}
+ let q=.5+.5*Math.sin(i*6.33+mclock*2.4);sparkle(x,y,1+(i%6===0?6:3)*q,i%5===1?'#ffec86':'#daf5ff')}
+ let s=(mclock%7)*1.3;if(s>0&&s<1.3){let x=980-368*s,y=45+210*s;c.globalAlpha=Math.max(0,Math.sin(s*PI/1.3));let grad=c.createLinearGradient(x,y,x+104,y-59);grad.addColorStop(0,'#c6eaff');grad.addColorStop(1,'#72c3ff00');line(x,y,x+104,y-59,grad,2);sparkle(x,y,4,'#fff');c.globalAlpha=1}
  if(state==='menu')satellite();
  c.drawImage(courtCache,0,412,1200,228);
- if(state==='menu'){title();volleyball(393+Math.cos(clock*1.6)*12,347+Math.sin(clock*2.65)*19,31,clock*.83,false)}
+ if(state==='menu'){title();volleyball(393+Math.cos(mclock*1.6)*12,347+Math.sin(mclock*2.65)*19,31,mclock*.83,false)}
  else{shadow(ball.x,floor+1,32,.66-ball.y*-.00016);if(ball.last!==-1){for(let i=trail.length-1;i>=0;i-=2){let k=1-i/16;c.globalAlpha=.34*k;circle(trail[i].x,trail[i].y,R*(.15+.83*k),ball.smash?'#ffb000':colors[ball.last])}c.globalAlpha=1}}
  players.forEach(drawPlayer);
  if(state!=='menu'){hud();volleyball(ball.x,ball.y,R,ball.spin,ball.smash)}
@@ -705,7 +778,7 @@ function renderChars(){document.querySelectorAll('.charrow').forEach((row,i)=>{r
  row.insertAdjacentHTML('beforeend',CHARS.map(ch=>'<button class="char" data-i="'+i+'" data-id="'+ch.id+'" aria-pressed="'+(pick[i]===ch.id)+'"><i style="'+charFace(ch,i)+'"></i>'+ch.name+'</button>').join(''))});
  $('charp2').textContent=solo?'CPU':'2P';
  $('charmsg').textContent=online.sel?'내가 쓸 캐릭터를 골라 주세요. 방장은 1P(왼쪽), 참가자는 2P(오른쪽)로 플레이해요.':'1P와 '+(solo?'CPU':'2P')+'가 쓸 캐릭터를 골라 주세요.'}
-function charsOpen(){if(state!=='menu')return;renderChars();$('chars').hidden=false;$('charok').focus()}
+function charsOpen(){if(state!=='menu')return;renderChars();$('chars').hidden=false;$('charok').focus({preventScroll:true})}
 function charsClose(){$('chars').hidden=true;document.activeElement.blur()}
 $('chars').onclick=e=>{const b=e.target.closest('.char');if(!b)return;pick[+b.dataset.i]=b.dataset.id;saveChars();if(!online.role)showChars(...pick);renderChars();beep(660,990,.08,.03);$('chars').querySelector('.char[data-i="'+b.dataset.i+'"][data-id="'+b.dataset.id+'"]').focus()};
 $('chars-menu').onclick=charsOpen;$('charok').onclick=$('charx').onclick=charsClose;
@@ -723,7 +796,7 @@ function renderPause(){const q=confirming;$('message').style.color='';$('message
   $('primary').innerHTML=icon('start')+'계속하기'}
 function homeAsk(){if(state==='paused'&&needConfirm()&&!confirming){setConfirm(true);renderPause();$('primary').focus({preventScroll:true});return}home()}
 // 이어하기 카운트다운 (유예 1.2초 동안 공과 선수가 멈춰 있다)
-function graceCount(){const u=grace/GRACE*3,n=Math.ceil(u),ph=1-(u-(n-1));c.save();c.globalAlpha=1-.45*ph;text(n,600,332,92-24*ph,'#ffe457',900,12);c.restore();text('READY',600,262,26,'#c9d0ee',900,6)}
+function graceCount(){const u=grace/GRACE*3,n=Math.ceil(u),ph=1-(u-(n-1));c.save();c.globalAlpha=1-.45*ph;text(n,600,332,92-24*ph,'#ffe457',900,12);c.restore();text('READY',600,262,Math.max(26,Math.min(34,9/hudPx)),'#c9d0ee',900,6)}
 // 뒤로가기: 경기 중에는 기록 한 칸을 얹어 두고, 뒤로가기가 눌리면 페이지를 떠나는 대신 일시정지·확인으로 받는다.
 function backSync(){const want=touch&&inMatch();
   if(want&&!backGuarded&&!backSkip){try{history.pushState({mv:1},'')}catch{return}backGuarded=true}
@@ -764,6 +837,57 @@ function fitCanvas(){let w=1800;
 if(touch&&window.ResizeObserver)new ResizeObserver(()=>fitCanvas()).observe($('field'));
 // 서비스 워커(오프라인 폴백 전용, 네트워크 우선)
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}),1500));
+/* ===== 키보드가 붙은 터치 기기: 2인 대전과 조작키 설정 열기 ===== */
+function paintKbd(){const lock=touch&&!kbd;$('duo').classList.toggle('locked',lock);$('duo').setAttribute('aria-disabled',lock);$('keys-menu').hidden=$('keys-pause').hidden=lock;renderHow()}
+function setKbd(){if(kbd)return;kbd=true;paintKbd()}
+function duoHint(){$('menu').classList.add('duohint');clearTimeout(duoHint.t);duoHint.t=setTimeout(()=>$('menu').classList.remove('duohint'),4500)}
+if(touch){paintKbd();
+ addEventListener('keydown',e=>{if(kbd||!e.isTrusted||e.isComposing||e.keyCode===229||e.target?.closest?.('input'))return; // 화면 키보드(입력 중·code 없음)는 제외
+  if(/^(Key[A-Z]|Arrow(Left|Right|Up|Down)|Space|Enter)$/.test(e.code))setKbd()});
+ const mq=matchMedia('(any-pointer:fine)');mq.addEventListener?.('change',()=>{if(mq.matches)setKbd()})}
+/* ===== 접근성: 점수를 스크린 리더로 읽어 주기 ===== */
+{const sr=$('sr');let last='';
+ setInterval(()=>{const k=state==='point'?'p'+score:state==='end'?'e'+score+winner:'';if(k===last)return;last=k;if(!k)return;
+  sr.textContent=state==='end'?label(winner)+' 승리. '+score[0]+' 대 '+score[1]:label(0)+' '+score[0]+' 대 '+score[1]+' '+label(1)},300)}
+/* ===== 경기 종료 화면: 난이도 고르기와 다음 단계 안내(CPU 대전) ===== */
+const LADDER=['easy','normal','mid','hard'];let streak={lv:'',lose:0},endDone=false,endMsg='',endRec='';
+$('overdiff').innerHTML=LADDER.map(k=>'<button data-diff="'+k+'" aria-pressed="false">'+DIFF[k].name+'</button>').join('');
+for(const b of $('overdiff').children)b.onclick=()=>{difficulty(b.dataset.diff);endExtras()};
+function endExtras(){
+ const on=state==='end'&&solo&&!online.role&&!$('overlay').hidden;$('overdiff').hidden=!on;
+ if(!on){endDone=false;$('nextstep').hidden=true;return}
+ if(!endDone){endDone=true;const i=LADDER.indexOf(level),won=winner===0;if(streak.lv!==level)streak={lv:level,lose:0};streak.lose=won?0:streak.lose+1;
+  endRec=won?LADDER[i+1]||'':streak.lose>=2&&i>0?LADDER[i-1]:'';
+  endMsg=!endRec?'':won?'이겼어요! 다음 단계인 '+DIFF[endRec].name+'에 도전해 볼까요?':'연속으로 졌어요. 한 단계 낮춘 '+DIFF[endRec].name+'으로 다시 해 볼까요?'}
+ for(const b of $('overdiff').children){b.setAttribute('aria-pressed',b.dataset.diff===level);b.classList.toggle('rec',b.dataset.diff===endRec&&endRec!==level)}
+ $('nextstep').hidden=!endMsg;$('nextstep').textContent=endMsg}
+{const o=new MutationObserver(endExtras);o.observe($('overlay'),{attributes:true,attributeFilter:['hidden']});o.observe($('message'),{childList:true,characterData:true,subtree:true})}
+/* ===== 첫 실행 코치(터치): 이동 · 점프 · 스매시 · 조준 · 슬라이딩을 연습 코트에서 한 번씩 ===== */
+const INTRO_KEY='moonVolleyIntro';let introSeen=false,ci=0,coachAt=0;try{introSeen=localStorage.getItem(INTRO_KEY)==='1'}catch{}
+const COACH=[
+ {t:'왼쪽 엄지로 ← → 움직여 보세요',s:'내 캐릭터(왼쪽)가 따라 움직여요.',hl:['.pad'],ok:p=>Math.abs(p.x-257)>70},
+ {t:'오른쪽 엄지로 ↑ 점프!',s:'높이 뛸수록 스매시가 잘 들어가요.',hl:['[data-key=KeyW]'],ok:p=>p.y<floor-60},
+ {t:'점프한 채 스매시!',s:'공이 닿기 직전에 스매시를 눌러요. 뛰는 중에 누르면 돼요.',hl:['[data-key=KeyW]','[data-key=KeyF]'],ok:p=>p.y<floor-10&&p.swing>0},
+ {t:'↓ 로 스매시 방향 조준',s:'↓ 를 누른 채 스매시하면 가파르게 내리꽂아요. 앞으로 가며 치면 빠른 직선, 뒤로 가며 치면 네트 앞 드롭이에요.',hl:['[data-key=KeyS]','[data-key=KeyF]'],ok:p=>p.dn&&p.swing>0},
+ {t:'땅에서는 슬라이딩',s:'땅에서 ← 또는 → 를 누른 채 스매시하면 몸을 날려 먼 공을 받아요. 끝나면 잠깐 멈춰요.',hl:['.pad','[data-key=KeyF]'],ok:p=>p.slide>0}];
+$('app').insertAdjacentHTML('beforeend','<div id="coach" hidden role="region" aria-label="조작 연습"><div id="coachdots" aria-hidden="true">'+COACH.map(()=>'<i></i>').join('')+'</div><b id="coacht"></b><p id="coachs" aria-live="polite"></p><div class="cbar"><button class="secondary" id="coachskip">건너뛰기</button><button class="cta" id="coachnext">다음</button></div></div><div id="rings" aria-hidden="true"></div>');
+function coachDue(){return touch&&solo&&!online.sel&&!online.role&&!introSeen}
+function coachOpen(){unlock();grace=0;held.clear();score=[0,0];server=0;setup();ball.x=ball.y=-300;change('coach');$('menu').hidden=$('pause').hidden=true;$('overlay').hidden=true;$('app').classList.add('coaching');ci=0;coachAt=0;coachShow()}
+function coachShow(){const st=COACH[ci],last=ci===COACH.length-1;$('coach').hidden=false;$('coach').classList.remove('ok');$('coacht').textContent=st.t;$('coachs').textContent=st.s;$('coachnext').textContent=last?'시작하기':'다음';
+ [...$('coachdots').children].forEach((d,i)=>d.className=i<ci?'done':i===ci?'on':'');coachLayout()}
+function coachLayout(){const el=$('coach');if(el.hidden)return;const f=$('field').getBoundingClientRect(),port=matchMedia('(max-aspect-ratio:1/1)').matches;
+ if(port){el.style.left=f.left+8+'px';el.style.width=f.width-16+'px';el.style.top=f.bottom+14+'px'}
+ else{const w=Math.min(f.width*.8,470);el.style.left=f.left+(f.width-w)/2+'px';el.style.width=w+'px';el.style.top=f.top+10+'px'}
+ $('rings').innerHTML=COACH[ci].hl.map(q=>{const r=document.querySelector(q).getBoundingClientRect();return '<div class="ring" style="left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px"></div>'}).join('')}
+function coachNext(){coachAt=0;if(ci>=COACH.length-1)return coachFinish();ci++;coachShow()}
+function coachFinish(){introSeen=true;try{localStorage.setItem(INTRO_KEY,'1')}catch{}$('coach').hidden=true;$('rings').innerHTML='';$('app').classList.remove('coaching');start()}
+function coachPress(k){const [s,a]=keyOf(k),p=players[0];if(s!=='p1')return;if(a==='jump')p.jump=.14;if(a==='hit')swing(p)}
+function coachTick(dt){const p=players[0];move(p,dt);for(let e of effects){e.life-=dt;e.x+=e.vx*dt;e.vy+=540*dt;e.y+=e.vy*dt}effects=effects.filter(e=>e.life>0);
+ if(!coachAt&&COACH[ci].ok(p)){coachAt=clock+.8;$('coach').classList.add('ok');$('coachdots').children[ci].className='done'}
+ else if(coachAt&&clock>coachAt)coachNext()}
+$('coachnext').onclick=coachNext;$('coachskip').onclick=coachFinish;
+$('coachagain').onclick=()=>{dismiss();if(state==='menu')coachOpen()};
+if(window.ResizeObserver)new ResizeObserver(coachLayout).observe($('field'));
 let prev=0,lag=0,lastDraw=0;
 // 일시정지·전체 화면 팝업 중에는 거의 다시 그리지 않고(0.5초마다 한 번), 터치 기기의 메뉴·종료 화면은 30fps로 그린다.
 function frame(now){lag+=Math.min(.075,(now-prev)/1000);prev=now;while(lag>=1/120){tick(1/120);lag-=1/120}if(online.role==='host')netSnap();else if(online.role==='guest')netGuestSend();
