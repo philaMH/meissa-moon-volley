@@ -514,7 +514,7 @@ function netSend(m){try{if(online.conn?.open)online.conn.send(m)}catch{}}
 // 방 만든 뒤의 로비 화면: 큰 방 코드 + 공유 · 복사 버튼, "방 만들기"는 "방 닫기"로 바뀐다
 function netRoomUI(code){const on=!!code,h=$('host');$('online').classList.toggle('hosting',on);$('roomcard').hidden=!on;if(on)$('rcode').textContent=code;h.className=on?'secondary':'cta';h.textContent=on?'방 닫기':'방 만들기'}
 function netHostStatus(){if(online.role!=='host')return;netMsg((online.note?online.note+'<br>':'')+'<span class="sr">방 코드 <b>'+online.code+'</b> · </span>'+(online.conn?'친구가 들어왔어요!':'친구를 기다리는 중<span class="dots"><i></i><i></i><i></i></span>'))}
-function netFlash(h,warn){netMsg(h,warn);clearTimeout(online.flash);online.flash=setTimeout(netHostStatus,2400)}
+function netFlash(h,warn){netMsg(h,warn);clearTimeout(online.flash);online.flash=setTimeout(()=>{if(!online.conn)netHostStatus()},2400)}
 // 팝업(도움말 · 캐릭터 · 조작키)이 떠 있으면 닫는다: 온라인 대전이 시작될 때 팝업 뒤에서 경기가 진행되거나 시작이 멈추는 것을 막는다
 function closePopups(){if(!$('guide').hidden)dismiss();if(!$('chars').hidden)charsClose();if(!$('keys').hidden)keysClose()}
 function netLeave(msg){showChars(...pick);const {peer,conn}=online;online.role=null;online.conn=null;online.peer=null;online.fx=[];online.seq=online.rseq=online.rtt=online.hc=online.ghc=online.lastPong=0;online.round=-1;
@@ -525,7 +525,7 @@ function netError(e){const t=e?.type;netLeave();netBusy(false);
   netMsg(t==='peer-unavailable'?'방을 찾을 수 없어요. 방이 닫혔거나 코드가 달라요. 코드를 다시 확인해 주세요.':t==='network'||t==='server-error'||t==='socket-error'?'연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.':t==='browser-incompatible'?'이 브라우저는 온라인 대전을 지원하지 않아요.':'연결에 실패했어요. ('+(e?.message||t||'알 수 없는 오류')+')',1)}
 // 친구가 들어오면 3초 세고 시작한다: 손을 떼고 준비할 시간을 주고, 방장 화면이 백그라운드면 돌아올 때까지 기다린다
 function netCountdown(){closePopups();let n=3;
-  const step=()=>{online.cd=0;if(online.role!=='host'||!online.conn?.open)return;
+  const step=()=>{online.cd=0;if(online.role!=='host'||!online.conn?.open||state!=='menu')return; // state: 키보드(Space/Enter)로 먼저 시작했다면 다시 시작하지 않는다
     if(document.hidden){netSend({t:'cd',n:0});online.cd=setTimeout(step,500);return}
     if(n<1){closePopups();start();return}
     netMsg('친구 입장! <b>'+n+'</b>초 뒤에 시작해요.');netSend({t:'cd',n});n--;online.cd=setTimeout(step,1000)};
@@ -536,7 +536,7 @@ async function netHost(tries=0,renewed=false){netBusy(true);netMsg(renewed?'새 
   const peer=new Peer(NET_PREFIX+code,{debug:0});online.peer=peer;
   let n=0,wait=0;const hold=()=>online.peer===peer&&online.role==='host'&&!online.conn,stop=()=>{clearTimeout(wait);wait=0};
   // 방을 연 뒤 시그널링 서버와 끊기면(백그라운드 · 약한 망) 같은 코드로 다시 붙는다. 5번 안 되면 새 코드로 방을 다시 만든다.
-  const renew=()=>{stop();try{peer.destroy()}catch{}online.peer=null;online.role=null;netRoomUI('');netHost(0,true)};
+  const renew=()=>{stop();online.peer=null;online.role=null;try{peer.destroy()}catch{}netRoomUI('');netHost(0,true)};
   const recover=()=>{if(wait||!hold())return;if(n>=5)return renew();netMsg('서버에 다시 연결하는 중…',1);
     wait=setTimeout(()=>{wait=0;if(!hold())return;n++;try{peer.reconnect()}catch{return recover()}
       wait=setTimeout(()=>{wait=0;if(hold()&&!peer.open){try{peer.disconnect()}catch{}recover()}},8000)},Math.min(400*2**n,4000))};
