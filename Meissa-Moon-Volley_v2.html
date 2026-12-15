@@ -30,7 +30,7 @@ button:disabled{opacity:.45;filter:saturate(.35);box-shadow:none;cursor:default}
 #online.hosting .or,#online.hosting #joinrow{display:none}#online.hosting #netmsg{order:1}#online.hosting #hostrow{order:2;justify-content:center}#online #host.secondary{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dots i{display:inline-block;width:.32em;height:.32em;margin:0 .1em;border-radius:50%;background:currentColor;animation:dot 1.2s infinite both}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,80%,100%{opacity:.2}40%{opacity:1}}@media(prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.7}}
-#lostsheet{z-index:30}#lostsheet .cta{width:auto;padding:0 3cqw}
+#lostsheet{z-index:30}#lostdetail{white-space:pre-line}#lostsheet .cta{width:auto;padding:0 3cqw}
 @media(pointer:coarse) and (min-aspect-ratio:1/1) and (max-height:340px){#online .or{display:none}#menu:has(#online.hosting) .mode{display:none}}
 @media(pointer:coarse) and (max-aspect-ratio:1/1) and (max-height:640px){#roomcard .rl{display:none}}
 /* 캐릭터 선택 */
@@ -601,7 +601,7 @@ setInterval(()=>{netWatch();const on=!!online.conn?.open,r=online.rtt,lost=perfo
 // 상대가 조용해지면 약 5초 뒤 "연결이 끊긴 것 같아요" 시트로 나갈 길을 주고, 오래 조용하면(30초, 일시정지 중엔 2분) 방을 정리한다
 const NET_QUIET_SHEET=5000,NET_QUIET_LEAVE=30000;let watchAt=0;
 function netLost(){return !!online.conn?.open&&performance.now()-online.lastPong>2000}
-function netSheet(){const sh=$('lostsheet');online.hush=0;$('lostdetail').textContent='상대 응답이 없는 것 같아요. 잠시 더 기다려 볼까요?';sh.hidden=false;$('lostwait').focus({preventScroll:true})}
+function netSheet(){const sh=$('lostsheet');online.hush=0;$('lostdetail').textContent='상대 응답이 없는 것 같아요.\n잠시 더 기다려 볼까요?';sh.hidden=false;$('lostwait').focus({preventScroll:true})}
 function netWatch(){const now=performance.now(),gap=watchAt?now-watchAt:0,sh=$('lostsheet');watchAt=now;
  if(!online.conn?.open||!online.role){sh.hidden=true;return}
  if(document.hidden||gap>1500)online.lastPong=now; // 이 탭이 멈췄다 돌아온 경우: 조용했던 쪽은 상대가 아니라 나
@@ -609,7 +609,7 @@ function netWatch(){const now=performance.now(),gap=watchAt?now-watchAt:0,sh=$('
  if(quiet<2000){sh.hidden=true;online.hush=0;return}
  if(quiet>=(state==='paused'?120000:NET_QUIET_LEAVE))return netLeave('상대 응답이 없어서 연결을 끊었어요.');
  if(sh.hidden&&(quiet<NET_QUIET_SHEET||now<online.hush))return;
- const t='상대 응답이 '+Math.floor(quiet/1000)+'초째 없어요. 잠시 더 기다려 볼까요?';if($('lostdetail').textContent!==t)$('lostdetail').textContent=t;if(sh.hidden){sh.hidden=false;$('lostwait').focus({preventScroll:true})}}
+ const t='상대 응답이 '+Math.floor(quiet/1000)+'초째 없어요.\n잠시 더 기다려 볼까요?';if($('lostdetail').textContent!==t)$('lostdetail').textContent=t;if(sh.hidden){sh.hidden=false;$('lostwait').focus({preventScroll:true})}}
 $('lostwait').onclick=()=>{online.hush=performance.now()+10000;$('lostsheet').hidden=true};
 $('lostleave').onclick=()=>netLeave('상대 응답이 없어서 로비로 나왔어요.');
 // 페이지를 닫거나 떠날 때 상대에게 알려 준다(못 보내도 기존처럼 연결이 끊기면 정리된다)
