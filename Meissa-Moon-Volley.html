@@ -53,7 +53,7 @@ function beep(f,hz,len=.1,vol=.055,delay=0,type='triangle'){
 function jingle(notes){notes.forEach((n,i)=>beep(n,n,.16,.032,i*.082,'square'))}
 function change(s){state=s;elapsed=0}
 function mode(v){solo=v;$('duo').setAttribute('aria-pressed',!v);$('solo').setAttribute('aria-pressed',v);$('right').hidden=v;$('single').hidden=!v;$('diff').hidden=!v}
-function player(i){return {x:i?943:257,y:floor,vx:0,vy:0,i,d:i?-1:1,jump:0,swing:0,cool:0,hit:0,axis:0}}
+function player(i){return {x:i?943:257,y:floor,vx:0,vy:0,i,d:i?-1:1,jump:0,swing:0,cool:0,hit:0,axis:0,slide:0,sdir:0,stun:0,aiSl:0}}
 function setup(){players=[player(0),player(1)];const p=players[server];ball={x:p.x+rnd(-14,30)*p.d,y:206,vx:0,vy:0,spin:0,lock:0,last:-1,smash:false};aiTime=0;aiTarget=943;aiErr=0;aiJump=false;aiSmash=false;effects=[];trail=[];slow=shake=rally=0;}
 function start(){if(!$('guide').hidden)return;unlock();held.clear();score=[0,0];server=0;setup();change('ready');$('overlay').hidden=$('menu').hidden=true;$('pause').hidden=false;jingle([392,523,784]);document.activeElement.blur()}
 function home(){held.clear();setup();change('menu');$('overlay').hidden=$('pause').hidden=true;$('menu').hidden=false}
@@ -64,7 +64,7 @@ function help(){if(!$('guide').hidden)return;pause();$('guide').hidden=false;$('
 function dismiss(){$('guide').hidden=true;document.activeElement.blur()}
 function toggle(){sound=!sound;unlock();$('volume').innerHTML=icon(sound?'volume':'mute');$('volume').title=sound?'소리 끄기 (M)':'소리 켜기 (M)';$('volume').setAttribute('aria-label',$('volume').title);if(sound)beep(550,880)}
 $('duo').onclick=()=>mode(false);$('solo').onclick=()=>mode(true);$('start').onclick=start;$('volume').onclick=toggle;$('pause').onclick=pause;$('primary').onclick=()=>state==='paused'?resume():start();$('home').onclick=home;$('help').onclick=help;$('ok').onclick=$('close').onclick=dismiss;
-const DIFF={easy:{name:'쉬움',t:[.2,.32],err:100,miss:.35,big:190,jump:.1,smash:.22,speed:265},normal:{name:'보통',t:[.085,.15],err:53,miss:.19,big:125,jump:.29,smash:.57,speed:343},hard:{name:'어려움',t:[.035,.065],err:16,miss:.04,big:70,jump:.6,smash:.9,speed:445}};
+const DIFF={easy:{name:'쉬움',t:[.2,.32],err:100,miss:.35,big:190,jump:.1,smash:.22,speed:265,slide:.2},normal:{name:'보통',t:[.085,.15],err:53,miss:.19,big:125,jump:.29,smash:.57,speed:343,slide:.55},hard:{name:'어려움',t:[.035,.065],err:16,miss:.04,big:70,jump:.6,smash:.9,speed:445,slide:.85}};
 let level='normal',lv=DIFF.normal;try{level=localStorage.getItem('moonVolleyDiff')in DIFF?localStorage.getItem('moonVolleyDiff'):'normal'}catch{}
 $('menu').querySelector('.mode').insertAdjacentHTML('afterend','<div class="mode diff" id="diff" role="group" aria-label="CPU 난이도" hidden>'+Object.keys(DIFF).map(k=>'<button data-diff="'+k+'" aria-pressed="false">'+DIFF[k].name+'</button>').join('')+'</div>');
 function difficulty(k){level=k;lv=DIFF[k];for(const b of $('diff').children)b.setAttribute('aria-pressed',b.dataset.diff===k);try{localStorage.setItem('moonVolleyDiff',k)}catch{}}
@@ -73,6 +73,7 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exi
 if(!document.fullscreenEnabled)$('full').hidden=true;
 document.onfullscreenchange=()=>{$('full').innerHTML=icon(document.fullscreenElement?'small':'full');$('full').title=document.fullscreenElement?'전체 화면 종료':'전체 화면';$('full').setAttribute('aria-label',$('full').title)};
 if(touch){mode(true);$('how').textContent='화면 아래 버튼으로 1P를 조작하세요. 2인 대전에는 키보드가 필요해요.'}
+$('how').closest('.rule').insertAdjacentHTML('beforebegin','<div class="rule"><b>슬라이딩</b><span>땅에서 방향키(터치는 방향 버튼)를 누른 채 스매시 키를 누르면 그쪽으로 몸을 날려요. 낮게 떨어지는 공도 받아 올릴 수 있지만, 끝나면 잠깐 움직이지 못해요.</span></div>');if(touch)$('how').insertAdjacentHTML('beforeend','<br>땅에서 이동 + 스매시: 슬라이딩');
 const KEY_ACTIONS={left:'왼쪽 이동',right:'오른쪽 이동',jump:'점프',hit:'스매시'},KEY_SYS=['KeyP','KeyM','Space','Enter','Escape'],KEY_STORE='moon-volley-keys';
 const KEY_DEFAULT={p1:{left:['KeyA'],right:['KeyD'],jump:['KeyW'],hit:['KeyF']},p2:{left:['ArrowLeft'],right:['ArrowRight'],jump:['ArrowUp'],hit:['KeyL','Slash']}};
 const KEY_NAMES={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Slash:'/',Period:'.',Comma:',',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',ShiftLeft:'L Shift',ShiftRight:'R Shift',CapsLock:'Caps',Backspace:'⌫',Escape:'Esc'};
@@ -86,7 +87,7 @@ function keyOf(k){for(const p in keymap)for(const a in keymap[p])if(keymap[p][a]
 const down=(p,a)=>keymap[p][a].some(k=>held.has(k)),keyName=k=>k?KEY_NAMES[k]||k.replace(/^(Key|Digit)/,'').replace(/^Numpad/,'Num '):'—',keyText=(l,sep=', ')=>l.length?l.map(keyName).join(sep):'없음',who=(p,a)=>(p==='p1'?'1P ':'2P ')+KEY_ACTIONS[a];
 function touchKey(k){for(const a in KEY_DEFAULT.p1)if(KEY_DEFAULT.p1[a].includes(k))return keymap.p1[a][0]||k;return k}
 function press(k){if(held.has(k))return;held.add(k);if(state!=='live'&&(state!=='ready'||elapsed<.65))return;const [s,a]=keyOf(k);if(!s||(s==='p2'&&solo))return;let p=players[s==='p2'?1:0];if(a==='jump')p.jump=.14;if(a==='hit')swing(p)}
-function swing(p){if(p.cool<=0){p.swing=.255;p.cool=.39;beep(380,110,.105,.023)}}
+function swing(p){if(trySlide(p))return;if(p.cool<=0){p.swing=.255;p.cool=.39;beep(380,110,.105,.023)}}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.code;
  if(!$('keys').hidden){if(binding){e.preventDefault();if(!e.repeat)bind(k)}else if(k==='Escape')keysClose();return}
  if(!$('guide').hidden){if(k==='Escape')dismiss();return}
@@ -102,7 +103,7 @@ $('start').insertAdjacentHTML('afterend','<button id="keys-menu" class="keybtn">
 function keyMsg(t,warn){$('keymsg').textContent=t;$('keymsg').classList.toggle('warn',!!warn)}
 function renderKeys(){let h='<span></span><b style="color:'+colors[0]+'">1P</b><b style="color:'+colors[1]+'">2P</b>';for(const a in KEY_ACTIONS){h+='<span>'+KEY_ACTIONS[a]+'</span>';for(const p of ['p1','p2']){const on=binding?.p===p&&binding?.a===a;h+='<button class="bind" data-p="'+p+'" data-a="'+a+'" aria-pressed="'+on+'" aria-label="'+who(p,a)+'">'+(on?'키 입력…':keyText(keymap[p][a]).replace(/[<&"]/g,c=>'&#'+c.charCodeAt(0)+';'))+'</button>'}}$('keygrid').innerHTML=h}
 function renderHow(){const t=p=>[keyText(keymap[p].left,' 또는 ')+' · '+keyText(keymap[p].right,' 또는 ')+' 이동',...Object.keys(KEY_ACTIONS).filter(a=>a!=='left'&&a!=='right').map(a=>keyText(keymap[p][a],' 또는 ')+' '+KEY_ACTIONS[a])].join(', ');
- if(!touch)$('how').replaceChildren('1P는 '+t('p1'),document.createElement('br'),'2P는 '+t('p2'));
+ if(!touch)$('how').replaceChildren('1P는 '+t('p1'),document.createElement('br'),'2P는 '+t('p2'),document.createElement('br'),'땅에서 이동 + 스매시: 슬라이딩');
  [document.querySelector('.player'),$('right')].forEach((el,i)=>el.querySelectorAll('kbd').forEach((kb,j)=>{const a=['left','right','jump','hit'][j];if(a)kb.textContent=keyName(keymap[i?'p2':'p1'][a][0])}))}
 function keysOpen(){if(!$('guide').hidden)return;pause();binding=null;keyMsg('바꿀 동작의 키를 누른 뒤, 새로 쓸 키를 입력하세요.');renderKeys();$('keys').hidden=false;$('keyok').focus()}
 function keysClose(){binding=null;$('keys').hidden=true;renderHow();document.activeElement.blur()}
@@ -117,6 +118,27 @@ $('keyreset').onclick=()=>{keymap=JSON.parse(JSON.stringify(KEY_DEFAULT));bindin
 $('keys-menu').onclick=$('keys-pause').onclick=keysOpen;$('keyok').onclick=$('keyx').onclick=keysClose;$('help').addEventListener('click',()=>{if(!$('keys').hidden&&!$('guide').hidden){binding=null;$('keys').hidden=true;renderHow();$('ok').focus()}});
 renderHow();
 function sparks(x,y,color,count=14,power=1){for(let i=0;i<count;i++){let a=rnd(0,2*PI),v=rnd(55,320)*power;effects.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a)-70,color:i%3?color:'#fff',life:rnd(.19,.49),size:rnd(2.5,7)})}}
+const SLIDE=.45,STUN=.24;
+function trySlide(p){if(p.slide>0||p.stun>0)return true;if(p.y<floor||!p.axis)return false;slide(p,Math.sign(p.axis));return true}
+function slide(p,dir){p.slide=SLIDE;p.sdir=dir;p.swing=0;p.jump=0;p.vy=-330;p.vx=dir*900;beep(520,170,.2,.05,0,'sawtooth');beep(140,300,.12,.03);sparks(p.x,floor,'#c7d8f3',12,.6)}
+function slideMove(p,dt){
+ if(p.i&&solo&&state==='live')aiSlide(p,dt);
+ if(p.slide<=0&&p.stun<=0)return false;
+ p.jump=0;p.axis=0;
+ if(p.slide>0){p.slide-=dt;p.vx=p.sdir*(520+380*Math.max(0,p.slide)/SLIDE);if(p.y>=floor&&Math.random()<dt*40)sparks(p.x-p.sdir*30,floor,'#c7d8f3',2,.35);if(p.slide<=0){p.slide=0;p.stun=STUN;beep(200,90,.1,.04)}}
+ else{p.stun=Math.max(0,p.stun-dt);p.vx+=clamp(-p.vx,-2600*dt,2600*dt)}
+ p.x=clamp(p.x+p.vx*dt,58+p.i*600,542+p.i*600);
+ p.vy+=1880*dt;p.y+=p.vy*dt;if(p.y>=floor){p.y=floor;p.vy=0}
+ for(let key of ['cool','swing','hit'])p[key]=Math.max(0,p[key]-dt);
+ return true
+}
+function aiSlide(p,dt){
+ p.aiSl-=dt;if(p.aiSl>0||p.slide>0||p.stun>0||p.y<floor||ball.lock>0)return;p.aiSl=.1;
+ let h=floor-R-30,t=(-ball.vy+Math.sqrt(Math.max(0,ball.vy**2+2*G*(h-ball.y))))/G,x=ball.x+ball.vx*t;if(x>1176)x=2352-x;
+ let gap=x-p.x;if(x<625||t<.18||t>.5||Math.abs(gap)<150||Math.abs(gap)>420)return;
+ if(Math.random()<lv.slide)slide(p,Math.sign(gap));else p.aiSl=.3
+}
+function dig(p){ball.vx=p.d*rnd(190,290)+p.vx*.12;ball.vy=-rnd(780,860);ball.y=Math.min(ball.y,floor-R-6);shake=.06;beep(240,720,.16,.07,0,'square');sparks(ball.x,ball.y+10,'#9ff0c8',16,1)}
 function ai(p,dt){
  aiTime-=dt;
  if(aiTime<=0){
@@ -132,6 +154,7 @@ function ai(p,dt){
  return Math.abs(aiTarget-p.x)>19?Math.sign(aiTarget-p.x):0;
 }
 function move(p,dt){
+ if(slideMove(p,dt))return;
  let axis=p.i?(solo?ai(p,dt):+down('p2','right')-down('p2','left')):+down('p1','right')-down('p1','left');p.axis=axis;
  const speed=p.i&&solo?lv.speed:468;
  p.vx+=clamp(axis*speed-p.vx,-3600*dt,3600*dt);
@@ -143,6 +166,7 @@ function move(p,dt){
 function collide(p){
  if(ball.lock>0&&ball.last===p.i)return; if(ball.y>net&&((p.i===0&&ball.x>600)||(p.i===1&&ball.x<600)))return;
  let dx=ball.x-p.x,dy=ball.y-(p.y-100),d=Math.hypot(dx,dy),body=Math.hypot(dx,dy-58);
+ if(p.slide>0&&Math.abs(dx)<R+70&&ball.y>p.y-130)body=0;
  if(d>R+56&&body>R+44)return;
  if(d<R+56&&dy<0&&ball.vy<p.vy-110&&ball.last===p.i)return;
  let spike=p.swing>0&&p.y<floor-10,aim=clamp(dx/73,-1,1),dir=p.d;
@@ -160,6 +184,7 @@ function collide(p){
  if(dy>24)ball.vy=-690;
  beep(p.i?360:295,p.i?620:530,.14,.083);
  }
+ if(p.slide>0)dig(p);
  aiJump=Math.random()<lv.jump;aiSmash=Math.random()<lv.smash;aiErr=rnd(-lv.err,lv.err)+(Math.random()<lv.miss?rnd(-lv.big,lv.big):0);aiTime=.13;
  sparks(ball.x,ball.y,spike?'#ffcf2a':colors[p.i],spike?27:11,spike?1.4:.8)
 }
@@ -252,6 +277,7 @@ function drawPlayer(p){
  let f=(Math.floor(t*(air?12:5))%12)+12*i;
  if(p.swing>0)f=i*12+3;
  let cy=y-sz*.31+(titleMode?0:2.25*Math.sin(t*4));
+ if(!titleMode&&(p.slide>0||p.stun>0)){let k=p.slide>0?1:p.stun/STUN;angle=p.sdir*1.25*k;cy+=sz*.24*k;f=i*12+3;if(p.slide>0)for(let j=0;j<3;j++)line(u-p.sdir*(70+j*28),y-30-j*22,u-p.sdir*(150+j*40),y-30-j*22,'#c7d8f399',4)}
  shadow(u+3,floor+4,sz*.45,.97-(floor-y)*.0028);
  c.save();c.translate(u,cy);c.rotate(angle);
  if(p.swing>0){c.strokeStyle='#ffe775';c.lineWidth=6;c.beginPath();c.arc(0,-24,85,-2.85,-.23);c.stroke()}
