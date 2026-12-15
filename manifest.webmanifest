@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Moon Volley · Meissa Arcade",
+  "short_name": "Moon Volley",
+  "description": "달 위에서 즐기는 배구 게임. CPU 대전, 2인 대전, 온라인 대전.",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b19",
+  "theme_color": "#080b19",
+  "categories": ["games"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
