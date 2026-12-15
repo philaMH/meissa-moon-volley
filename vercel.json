@@ -1,0 +1,4 @@
+{
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/", "destination": "/Meissa-Moon-Volley_v2.html" }]
+}
