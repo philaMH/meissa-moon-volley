@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/", "destination": "/Meissa-Moon-Volley_v2" }]
+  "rewrites": [{ "source": "/", "destination": "/Meissa-Moon-Volley_v2" }],
+  "headers": [
+    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] }
+  ]
 }
