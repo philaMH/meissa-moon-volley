@@ -19,3 +19,12 @@ The version shown in the header comes from `const APP_VERSION='vX.Y.Z'` near the
 Changes that don't affect the page (docs such as this file, repo config) don't need a bump.
 
 When several PRs are open at once, bump the version against the latest `main` when rebasing, so two PRs don't claim the same number. State the old and new version in the PR description.
+
+## How the owner checks a change
+
+The owner reviews visible changes by eye before merging. When a PR changes what players see, finish with:
+
+- the Vercel preview URL for the PR (from the Vercel bot comment), after its deployment succeeds
+- the version the header should show
+- the steps to reach the changed part, e.g. "start a match, look at the score digits"
+- what looked different before
