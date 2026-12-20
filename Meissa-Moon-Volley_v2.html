@@ -329,7 +329,7 @@ html.hwkb #right,html.hwkb #single{right:auto;left:50%;bottom:max(10px,var(--sab
 <script>
 'use strict';
 document.documentElement.classList.remove('boot');
-const APP_VERSION='v2.10.1';
+const APP_VERSION='v2.10.2';
 const $=id=>document.getElementById(id),cv=document.querySelector("canvas");let c=cv.getContext("2d");
 const crew=new Image;
 const icons={volume:'M11 4 5 9H2v6h3l6 5z M15 8q4 4 0 8M18 5q7 7 0 14',mute:'M11 4 5 9H2v6h3l6 5zM16 9l6 6M22 9l-6 6',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3q-2 1-2 2.7M12 17v.1',full:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',small:'M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5',pause:'M8 5v14M16 5v14',close:'M5 5l14 14M5 19 19 5',duo:'M14 20v-2a6 5 0 0 0-12 0v2M11.5 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 13q5 .5 5 5v2',solo:'M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M12 7V3M10 3h4M8 12v3M16 12v3',start:'M5 3v18l15-9z'};
@@ -708,9 +708,9 @@ function hud(){
  if(state==='coach')return;
  const k=hudK,ts=clamp(9/(hudPx*k),12,21),tb=ts-12; // ts: 작은 글자 크기(게임px), tb: 그만큼 늘어나는 판 높이
  c.save();c.translate(600,20);c.scale(k,k);c.translate(-600,-20);
- rect(448,20,304,70+tb,'#070c22dd',19);rect(451,23,298,64+tb,'#202b52',16);rect(453,25,294,60+tb,'#0e1633',14);
- for(let i=0;i<2;i++){text(label(i),i?702:498,i&&solo?55:56,i&&solo?19:23,colors[i]);text(score[i],i?636:564,61+tb/2,64)}
- rect(597,46+tb/2,6,6,'#889ac6');rect(597,61+tb/2,6,6,'#889ac6');if(solo)text(lv.name,702,75+tb/2,ts,'#9fb0dd',800);if(online.role){text('YOU',online.role==='host'?498:702,77+tb/2,ts,'#ffe05a',800)}
+ rect(460,20,280,70+tb,'#070c22dd',19);rect(463,23,274,64+tb,'#202b52',16);rect(465,25,270,60+tb,'#0e1633',14);
+ for(let i=0;i<2;i++){text(label(i),i?694:506,i&&solo?55:56,i&&solo?19:23,colors[i]);text(score[i],i?635:565,59+tb/2,52)}
+ rect(597,46+tb/2,6,6,'#889ac6');rect(597,61+tb/2,6,6,'#889ac6');if(solo)text(lv.name,694,75+tb/2,ts,'#9fb0dd',800);if(online.role){text('YOU',online.role==='host'?506:694,77+tb/2,ts,'#ffe05a',800)}
  c.restore();
  if(state==='ready')text(elapsed<.63?label(server)+' SERVE':'GO!',600,205,elapsed<.63?42:62,elapsed<.63?colors[server]:'#ffe457',10);
  if(grace>0)graceCount();
