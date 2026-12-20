@@ -708,9 +708,9 @@ function hud(){
  if(state==='coach')return;
  const k=hudK,ts=clamp(9/(hudPx*k),12,21),tb=ts-12; // ts: 작은 글자 크기(게임px), tb: 그만큼 늘어나는 판 높이
  c.save();c.translate(600,20);c.scale(k,k);c.translate(-600,-20);
- rect(448,20,304,70+tb,'#070c22dd',19);rect(451,23,298,64+tb,'#202b52',16);rect(453,25,294,60+tb,'#0e1633',14);
- for(let i=0;i<2;i++){text(label(i),i?702:498,i&&solo?55:56,i&&solo?19:23,colors[i]);text(score[i],i?636:564,61+tb/2,64)}
- rect(597,46+tb/2,6,6,'#889ac6');rect(597,61+tb/2,6,6,'#889ac6');if(solo)text(lv.name,702,75+tb/2,ts,'#9fb0dd',800);if(online.role){text('YOU',online.role==='host'?498:702,77+tb/2,ts,'#ffe05a',800)}
+ rect(438,20,324,80+tb,'#070c22dd',19);rect(441,23,318,74+tb,'#202b52',16);rect(443,25,314,70+tb,'#0e1633',14);
+ for(let i=0;i<2;i++){text(label(i),i?712:488,i&&solo?60:61,i&&solo?19:23,colors[i]);text(score[i],i?641:559,66+tb/2,78)}
+ rect(597,51+tb/2,6,6,'#889ac6');rect(597,66+tb/2,6,6,'#889ac6');if(solo)text(lv.name,712,80+tb/2,ts,'#9fb0dd',800);if(online.role){text('YOU',online.role==='host'?488:712,82+tb/2,ts,'#ffe05a',800)}
  c.restore();
  if(state==='ready')text(elapsed<.63?label(server)+' SERVE':'GO!',600,205,elapsed<.63?42:62,elapsed<.63?colors[server]:'#ffe457',10);
  if(grace>0)graceCount();
